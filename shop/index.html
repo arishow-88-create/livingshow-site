@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>리빙쇼 Shop | 로만쉐이드 · 커튼 · 패널 커튼 온라인 주문 · 리빙쇼 페브릭</title>
+<meta name="description" content="리빙쇼 페브릭 온라인 주문. 로만쉐이드, 커튼, 패널 커튼을 원단과 장수만 골라 카카오톡이나 전화로 주문하세요.">
+<link rel="canonical" href="https://livingshow.kr/shop/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="리빙쇼 제주">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="리빙쇼 Shop | 로만쉐이드 · 커튼 · 패널 커튼">
+<meta property="og:description" content="원단과 장수를 골라 카카오톡으로 주문하세요.">
+<meta property="og:url" content="https://livingshow.kr/shop/">
+<meta property="og:image" content="https://livingshow.kr/shop/roman-shade/media/og.jpg">
+<meta name="theme-color" content="#66796a">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caudex&family=Noto+Sans+KR:wght@400;500&display=swap">
+<link rel="stylesheet" href="/assets/pages.css">
+<style>
+/* product cards: two per row, grouped by kind (cards come from site_src/shop_products.json) */
+.catnav { display: flex; flex-wrap: wrap; gap: 8px; margin: -4px 0 6px; }
+.catnav a { border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; font-size: 0.88rem; font-weight: 500; background: var(--paper); }
+.cat { display: flex; align-items: baseline; gap: 10px; margin: 26px 0 12px; font-size: 1rem; font-weight: 500; scroll-margin-top: 12px; }
+.cat span { font-family: var(--font-en); font-weight: 400; font-size: 1.3rem; }
+.products { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.product { display: flex; flex-direction: column; background: var(--paper); border-radius: 14px; overflow: hidden; box-shadow: 0 1px 0 var(--line); }
+.product figure { aspect-ratio: 3 / 4; }
+.product .txt { display: flex; flex-direction: column; flex: 1; padding: 12px 12px 13px; }
+.product .tag { align-self: flex-start; display: inline-block; font-size: 0.66rem; letter-spacing: .04em; color: var(--sage-ink); border: 1px solid var(--sage); border-radius: 999px; padding: 0 8px; line-height: 1.9; }
+.product b { display: block; margin-top: 7px; font-weight: 500; font-size: 0.95rem; line-height: 1.45; }
+.product span { display: block; margin-top: 4px; color: var(--soft); font-size: 0.8rem; line-height: 1.5; }
+.product .row { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-top: auto; padding-top: 10px; border-top: 1px solid var(--line); font-size: 0.82rem; }
+.product .txt > span:last-of-type { margin-bottom: 10px; }
+.product .row em { font-style: normal; font-weight: 500; }
+.product .row i { font-style: normal; color: var(--sage-ink); font-weight: 500; white-space: nowrap; }
+.soon { margin-top: 18px; text-align: center; color: var(--soft); font-size: 0.9rem; }
+.product figcaption { padding: 18px 8px 6px; font-size: 0.68rem; }
+.cover .ai { position: absolute; left: 12px; bottom: 10px; margin: 0; font-size: 0.78rem; color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,.55); }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="marquee" aria-hidden="true"><span>· 카카오톡으로 주문하시면 가격과 배송 일정을 바로 안내해 드려요 · 010-8289-2979 &nbsp;&nbsp;&nbsp; · 카카오톡으로 주문하시면 가격과 배송 일정을 바로 안내해 드려요 · 010-8289-2979 &nbsp;&nbsp;&nbsp;</span></div>
+
+  <div class="cover">
+    <img src="/shop/roman-shade/media/gem6c.jpg" alt="겨울 빛이 드는 창가 벤치 창에 단 무지 화이트 로만쉐이드" style="object-position:50% 28%">
+    <div class="bar"><a href="/">← 리빙쇼 홈</a><a href="/fabric/">커튼·블라인드</a></div>
+    <p class="ai">공간에 꾸며 본 이미지</p>
+  </div>
+
+  <header class="intro">
+    <h1 class="en">Living Show Shop</h1>
+    <p class="kr">리빙쇼 페브릭 온라인 주문</p>
+    <p class="tag"><b>빛을 고르는 커튼</b>리빙쇼가 고른 원단으로 만들었어요<br>원단과 장수를 골라 카카오톡으로 보내 주세요</p>
+  </header>
+
+  <section id="products">
+    <h2>Products</h2>
+    <p class="lead">원단과 장수를 골라 카카오톡으로 주문해요</p>
+    <nav class="catnav" aria-label="상품 종류"><a href="#cat-roman">로만쉐이드</a><a href="#cat-curtain">커튼</a><a href="#cat-panel">패널 커튼</a></nav>
+    <h3 class="cat" id="cat-roman"><span>Roman Shade</span>로만쉐이드</h3>
+    <div class="products">
+      <a class="product" href="/shop/roman-shade/">
+        <figure><img src="/shop/roman-shade/media/gem5.jpg" alt="거실 창에 단 나뭇잎 번아웃 로만쉐이드" style="object-position:50% 0%;transform:scale(1.2);transform-origin:62% 0%"><figcaption>공간에 꾸며 본 이미지</figcaption></figure>
+        <div class="txt">
+          <span class="tag">ROMAN SHADE</span>
+          <b>나뭇잎 번아웃 · 무지 화이트 로만쉐이드</b>
+          <span>한 장 150 × 235cm 완성품 · 원단 2가지</span>
+          <div class="row"><em>가격 상담</em><i>자세히 →</i></div>
+        </div>
+      </a>
+      <a class="product" href="/shop/white-roman/">
+        <figure><img src="/shop/white-roman/media/cover.jpg" alt="바다가 보이는 거실 창에 단 무지 화이트 로만쉐이드 세 장" style="object-position:50% 40%" loading="lazy"><figcaption>공간에 꾸며 본 이미지</figcaption></figure>
+        <div class="txt">
+          <span class="tag">ROMAN SHADE</span>
+          <b>차콜 그레이 테이프 · 무지 화이트 로만쉐이드</b>
+          <span>한 장 150 × 235cm 완성품 · 가운데 테이프</span>
+          <div class="row"><em>가격 상담</em><i>자세히 →</i></div>
+        </div>
+      </a>
+      <a class="product" href="/shop/linen-tape-roman/">
+        <figure><img src="/shop/linen-tape-roman/media/cover_ov.jpg" alt="가운데 테이프 로만과 양옆 무지 린넨 로만을 겹쳐 건 창" style="object-position:50% 40%" loading="lazy"><figcaption>공간에 꾸며 본 이미지</figcaption></figure>
+        <div class="txt">
+          <span class="tag">ROMAN SHADE</span>
+          <b>나무 실루엣 린넨 · 테이프 로만쉐이드</b>
+          <span>한 폭 150 × 235cm 완성품 · 폭마다 원단 선택</span>
+          <div class="row"><em>가격 상담</em><i>자세히 →</i></div>
+        </div>
+      </a>
+      <a class="product" href="/shop/willow-roman/">
+        <figure><img src="/shop/willow-roman/media/cover_ov.jpg" alt="가운데 수채 버들잎 로만과 양옆 무지 린넨 로만을 건 거실 창" style="object-position:50% 40%" loading="lazy"><figcaption>공간에 꾸며 본 이미지</figcaption></figure>
+        <div class="txt">
+          <span class="tag">ROMAN SHADE</span>
+          <b>수채 버들잎 · 린넨 로만쉐이드</b>
+          <span>한 폭 150 × 235cm 완성품 · 가운데 버들잎</span>
+          <div class="row"><em>가격 상담</em><i>자세히 →</i></div>
+        </div>
+      </a>
+    </div>
+    <h3 class="cat" id="cat-curtain"><span>Curtain</span>커튼</h3>
+    <div class="products">
+      <a class="product" href="/shop/stripe-sheer-curtain/">
+        <figure><img src="/shop/stripe-sheer-curtain/media/room_stripe.jpg" alt="침실 프렌치 창 양옆에 건 줄무늬 쉬어 트리밍 커튼" style="object-position:50% 40%" loading="lazy"><figcaption>공간에 꾸며 본 이미지</figcaption></figure>
+        <div class="txt">
+          <span class="tag">CURTAIN</span>
+          <b>트리밍 커튼 · 줄무늬 쉬어</b>
+          <span>가로 300 × 세로 230cm · 1.5배 민자 주름</span>
+          <div class="row"><em>190,000원</em><i>자세히 →</i></div>
+        </div>
+      </a>
+      <a class="product" href="/shop/pompom-linen-curtain/">
+        <figure><img src="/shop/pompom-linen-curtain/media/room_arch.jpg" alt="아치 창 침실에 묶어 둔 방울 술 테이프 커튼" style="object-position:50% 35%" loading="lazy"><figcaption>공간에 꾸며 본 이미지</figcaption></figure>
+        <div class="txt">
+          <span class="tag">CURTAIN</span>
+          <b>방울 술 테이프 커튼 · 아이보리 린넨 결</b>
+          <span>가로 330 × 세로 235cm · 1.5배 민자 주름</span>
+          <div class="row"><em>가격 상담</em><i>자세히 →</i></div>
+        </div>
+      </a>
+      <a class="product" href="/shop/sheer-bias-curtain/">
+        <figure><img src="/shop/sheer-bias-curtain/media/cover.jpg" alt="바다가 보이는 창에 건 블랙 바이어스 화이트 망사 커튼" style="object-position:50% 40%" loading="lazy"><figcaption>공간에 꾸며 본 이미지</figcaption></figure>
+        <div class="txt">
+          <span class="tag">CURTAIN</span>
+          <b>블랙 바이어스 · 화이트 망사 커튼</b>
+          <span>가로 330 × 세로 235cm 완성품 · 쿠션 세트</span>
+          <div class="row"><em>가격 상담</em><i>자세히 →</i></div>
+        </div>
+      </a>
+      <a class="product" href="/shop/embossed-bias-curtain/">
+        <figure><img src="/shop/embossed-bias-curtain/media/room.jpg" alt="바다가 보이는 화이트 거실에 건 블랙 바이어스 엠보싱 커튼" style="object-position:50% 40%" loading="lazy"><figcaption>공간에 꾸며 본 이미지</figcaption></figure>
+        <div class="txt">
+          <span class="tag">CURTAIN</span>
+          <b>블랙 바이어스 커튼 · 엠보싱 화이트</b>
+          <span>1.5배 민자 주름 · 구름 쉐이드 150 × 235cm</span>
+          <div class="row"><em>가격 상담</em><i>자세히 →</i></div>
+        </div>
+      </a>
+    </div>
+    <h3 class="cat" id="cat-panel"><span>Panel Curtain</span>패널 커튼</h3>
+    <div class="products">
+      <a class="product" href="/shop/tree-panel/">
+        <figure><img src="/shop/tree-panel/media/cover_front.jpg" alt="침실 패널 레일에 건 나무 실루엣 린넨 패널 두 장" style="object-position:50% 40%" loading="lazy"><figcaption>공간에 꾸며 본 이미지</figcaption></figure>
+        <div class="txt">
+          <span class="tag">PANEL CURTAIN</span>
+          <b>나무 실루엣 린넨 패널 커튼 · 그레이</b>
+          <span>한 장 60 × 235cm · 무늬 두 장 또는 무지와 함께</span>
+          <div class="row"><em>가격 상담</em><i>자세히 →</i></div>
+        </div>
+      </a>
+      <a class="product" href="/shop/palm-panel/">
+        <figure><img src="/shop/palm-panel/media/room2_palm.jpg" alt="침대 두 개 사이에 건 야자잎 번아웃 패널 두 장" style="object-position:50% 40%" loading="lazy"><figcaption>공간에 꾸며 본 이미지</figcaption></figure>
+        <div class="txt">
+          <span class="tag">PANEL CURTAIN</span>
+          <b>야자잎 번아웃 패널 커튼</b>
+          <span>한 장 60 × 235cm · 여러 장 · 무지와 함께</span>
+          <div class="row"><em>가격 상담</em><i>자세히 →</i></div>
+        </div>
+      </a>
+      <a class="product" href="/shop/leaf-panel/">
+        <figure><img src="/shop/leaf-panel/media/room2_fern.jpg" alt="침대 사이에 건 고사리잎 번아웃 패널 두 장" style="object-position:50% 40%" loading="lazy"><figcaption>공간에 꾸며 본 이미지</figcaption></figure>
+        <div class="txt">
+          <span class="tag">PANEL CURTAIN</span>
+          <b>잎 무늬 번아웃 패널 커튼 3종</b>
+          <span>한 장 60 × 235cm · 야자잎 · 고사리잎 · 민들레 씨</span>
+          <div class="row"><em>가격 상담</em><i>자세히 →</i></div>
+        </div>
+      </a>
+      <a class="product" href="/shop/willow-panel/">
+        <figure><img src="/shop/willow-panel/media/detail_window.jpg" alt="창 오른쪽 끝 속커튼 앞에 나란히 건 버들잎 패널과 무지 패널" style="object-position:50% 40%" loading="lazy"><figcaption>공간에 꾸며 본 이미지</figcaption></figure>
+        <div class="txt">
+          <span class="tag">PANEL CURTAIN</span>
+          <b>수채 버들잎 린넨 패널 커튼</b>
+          <span>창 양쪽 끝 · 벽 쪽 버들잎, 안쪽 무지</span>
+          <div class="row"><em>가격 상담</em><i>자세히 →</i></div>
+        </div>
+      </a>
+    </div>
+    <p class="soon">다른 원단도 하나씩 올리고 있어요</p>
+  </section>
+
+  <section id="how">
+    <h2>How to Order</h2>
+    <p class="lead">온라인 주문은 이렇게 진행돼요</p>
+    <ol class="steps">
+      <li><div><b>원단과 장수 고르기</b><span>상품 페이지에서 원단과 장수를 골라요. 로만쉐이드는 창 너비를 넣으면 필요한 장수가 나와요.</span></div></li>
+      <li><div><b>카카오톡으로 보내기</b><span>주문 버튼을 누르면 주문 내용이 복사돼요. 채팅창에 붙여 넣어 주세요.</span></div></li>
+      <li><div><b>가격·배송 안내 받기</b><span>확인 후 가격과 배송 일정을 바로 알려 드려요.</span></div></li>
+    </ol>
+  </section>
+
+  <section id="contact" class="visit">
+    <h2>Contact</h2>
+    <p class="lead">주문과 상담은 카카오톡·전화로 받아요</p>
+    <ul class="list">
+      <li><b>주문·상담</b><span>010-8289-2979<small>카카오톡 1:1 상담</small></span></li>
+    </ul>
+    <div class="links" style="padding:16px 0 0">
+      <a href="#contact" data-cs>궁금한 점 바로 묻기 <small>자동 답변 · 24시간</small></a>
+      <a class="kakao" href="http://pf.kakao.com/_xnjxnWX/chat">카카오톡 1:1 상담 <small>창 사진을 보내 주세요</small></a>
+      <a class="dark" href="tel:010-8289-2979">전화 주문 <small>010-8289-2979</small></a>
+    </div>
+  </section>
+
+  <footer>
+    <nav aria-label="리빙쇼 페이지"><a href="/">홈</a><a href="/shop/">Shop</a><a href="/fabric/">커튼·블라인드</a><a href="/furniture/">가구·소품</a><a href="/styling/">시공 사례</a><a href="/stay/">숙소 세팅</a><a href="/visit/">방문</a><a href="/terms/">이용약관</a><a href="/privacy/">개인정보처리방침</a></nav>
+    <div class="logo">LIVING SHOW</div>
+    상호 리빙쇼 제주 · 사업자등록번호 101-03-52194<br>제주특별자치도 제주시 해안마을서4길 131, 마미포유 3층 · 010-8289-2979
+  </footer>
+</div>
+<script src="/assets/cs.js" data-price="" defer></script>
+</body>
+</html>

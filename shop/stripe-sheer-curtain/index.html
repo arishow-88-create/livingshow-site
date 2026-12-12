@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- 자사몰 상품 페이지 틀. build_shop.ps1이 site_src/shop_products.json의 상품마다 채워서 /shop/<slug>/에 씁니다.
+     상세 내용은 스마트스토어 상세페이지(상세.html)에서 읽고, [확인 필요] 칸이 있는 구간은 빼고 넣습니다. -->
+<title>트리밍 커튼 · 줄무늬 쉬어 | 리빙쇼 페브릭 Shop</title>
+<meta name="description" content="은은하게 비치는 화이트 바탕에 토프 그레이 세로 줄무늬가 가늘게 들어간 쉬어 커튼이에요. 창 쪽 앞선에는 토프 테이프에 그레이 니트 볼과 나무 구슬이 이어진 트리밍을 달았어요. 카카오톡이나 전화로 주문하세요.">
+<link rel="canonical" href="https://livingshow.kr/shop/stripe-sheer-curtain/">
+<meta property="og:type" content="product">
+<meta property="og:site_name" content="리빙쇼 제주">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="트리밍 커튼 · 줄무늬 쉬어 | 리빙쇼">
+<meta property="og:description" content="가로 300 × 세로 230cm · 1.5배 민자 주름">
+<meta property="og:url" content="https://livingshow.kr/shop/stripe-sheer-curtain/">
+<meta property="og:image" content="https://livingshow.kr/shop/stripe-sheer-curtain/media/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#66796a">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caudex&family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="/assets/pages.css">
+<script type="application/ld+json">
+{
+    "@context":  "https://schema.org",
+    "@type":  "Product",
+    "name":  "트리밍 커튼 · 줄무늬 쉬어",
+    "description":  "은은하게 비치는 화이트 바탕에 토프 그레이 세로 줄무늬가 가늘게 들어간 쉬어 커튼이에요. 창 쪽 앞선에는 토프 테이프에 그레이 니트 볼과 나무 구슬이 이어진 트리밍을 달았어요.",
+    "image":  [
+                  "https://livingshow.kr/shop/stripe-sheer-curtain/media/og.jpg",
+                  "https://livingshow.kr/shop/stripe-sheer-curtain/media/room_stripe.jpg",
+                  "https://livingshow.kr/shop/stripe-sheer-curtain/media/stripe_real.jpg",
+                  "https://livingshow.kr/shop/stripe-sheer-curtain/media/detail_top.jpg"
+              ],
+    "brand":  {
+                  "@type":  "Brand",
+                  "name":  "리빙쇼"
+              },
+    "url":  "https://livingshow.kr/shop/stripe-sheer-curtain/",
+    "size":  "300 × 230cm",
+    "offers":  {
+                   "@type":  "Offer",
+                   "priceCurrency":  "KRW",
+                   "price":  "190000",
+                   "availability":  "https://schema.org/InStock",
+                   "url":  "https://livingshow.kr/shop/stripe-sheer-curtain/"
+               }
+}
+</script>
+<style>
+/* product page: gallery, buy box, sticky tabs, bottom order bar (same as shop_roman-shade.html) */
+.gal { position: relative; background: var(--paper); }
+.gal .main { position: relative; aspect-ratio: 4 / 5; overflow: hidden; }
+.gal .main figcaption { padding: 26px 14px 10px; font-size: 0.8rem; }
+.gal .bar { position: absolute; top: 12px; left: 12px; right: 12px; display: flex; justify-content: space-between; gap: 8px; z-index: 2; }
+.gal .bar a { background: rgba(255,255,255,.9); border-radius: 999px; padding: 6px 14px; font-size: 0.85rem; font-weight: 500; }
+.thumbs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; padding: 4px; background: var(--paper); }
+.thumbs button { position: relative; padding: 0; border: 0; background: none; aspect-ratio: 1; overflow: hidden; cursor: pointer; opacity: .55; }
+.thumbs button[aria-current="true"] { opacity: 1; }
+.thumbs button[aria-current="true"]::after { content: ""; position: absolute; inset: 0; border: 2px solid var(--ink); }
+
+.buy { padding: 22px 20px 28px; background: var(--paper); }
+.buy .eyebrow { margin: 0; font-family: var(--font-en); letter-spacing: .06em; color: var(--sage-ink); font-size: 0.95rem; }
+.buy h1 { margin: 4px 0 0; font-size: 1.42rem; line-height: 1.45; font-weight: 500; }
+.buy .desc { margin: 10px 0 0; color: var(--soft); font-size: 0.95rem; }
+.price { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 18px; padding: 14px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.price > span { color: var(--soft); font-size: 0.9rem; }
+.price div { text-align: right; }
+.price b { display: block; font-size: 1.15rem; font-weight: 500; }
+.price small { display: block; color: var(--soft); font-size: 0.8rem; }
+.buy .opt { margin: 18px 0 0; padding: 0; border: 0; }   /* .buy: the details use .opt for their chapter bands */
+.buy .opt legend { display: block; padding: 0; margin-bottom: 8px; font-weight: 500; font-size: 0.95rem; }
+.pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.pills label { position: relative; }
+.pills input { position: absolute; opacity: 0; pointer-events: none; }
+.pills span { display: inline-block; border: 1px solid var(--line); border-radius: 999px; padding: 8px 15px; font-size: 0.92rem; background: #fff; cursor: pointer; }
+.pills input:checked + span { border-color: var(--ink); background: var(--ink); color: #fff; }
+.pills input:focus-visible + span { outline: 2px solid var(--sage-ink); outline-offset: 2px; }
+.addon { display: flex; align-items: center; gap: 10px; margin-top: 14px; font-size: 0.92rem; cursor: pointer; }
+.addon input { width: 20px; height: 20px; margin: 0; accent-color: var(--ink); }
+.hint { margin: 8px 0 0; color: var(--soft); font-size: 0.86rem; line-height: 1.6; }
+.row2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; margin-top: 18px; }
+.row2 .lbl, .qrow .lbl { display: block; margin-bottom: 8px; font-weight: 500; font-size: 0.95rem; }
+.qrow { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; }
+.qrow .lbl { margin: 0; }
+.qrow .step { width: 160px; }
+.field { display: flex; align-items: center; gap: 6px; height: 48px; padding: 0 12px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+.field input { width: 100%; min-width: 0; border: 0; outline: 0; background: transparent; font: inherit; font-size: 1rem; color: var(--ink); }
+.field:focus-within { border-color: var(--ink); }
+.field em { font-style: normal; color: var(--soft); font-size: 0.9rem; }
+.step { display: grid; grid-template-columns: 46px minmax(0, 1fr) 46px; height: 48px; border: 1px solid var(--line); border-radius: 12px; background: #fff; overflow: hidden; }
+.step button { border: 0; background: none; font-size: 1.35rem; line-height: 1; color: var(--ink); cursor: pointer; }
+.step output { display: grid; place-items: center; font-weight: 500; }
+.sum { margin-top: 16px; padding: 12px 14px; border-radius: 12px; background: var(--sand); font-size: 0.92rem; line-height: 1.65; }
+.sum b { display: block; font-weight: 500; font-size: 0.82rem; color: var(--soft); }
+.cta { display: grid; gap: 8px; margin-top: 16px; }
+.cta a { display: flex; justify-content: center; align-items: center; gap: 8px; height: 54px; border-radius: 14px; font-weight: 500; font-size: 1rem; }
+.cta .kakao { background: #fee500; color: #191919; }
+.cta .ss { background: #03c75a; color: #fff; }
+.cta .tel { background: var(--ink); color: #fff; }
+.cta svg { width: 20px; height: 20px; }
+.copied { margin: 8px 0 0; min-height: 1.3em; text-align: center; font-size: 0.83rem; color: var(--soft); }
+.copied.on { color: var(--sage-ink); font-weight: 500; }
+.spec { margin: 18px 0 0; padding: 0; list-style: none; }
+.spec li { display: grid; grid-template-columns: 4.6rem minmax(0, 1fr); gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); font-size: 0.92rem; }
+.spec li:last-child { border-bottom: 1px solid var(--line); }
+.spec b { font-weight: 500; color: var(--soft); }
+
+.tabs { position: sticky; top: 0; z-index: 5; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 12px; background: var(--paper); box-shadow: 0 1px 0 var(--line); }
+.tabs a { padding: 13px 0; text-align: center; font-size: 0.92rem; font-weight: 500; color: var(--soft); }
+.tabs a[aria-current="true"] { color: var(--ink); box-shadow: inset 0 -2px 0 var(--ink); }
+#detail, .pd [id] { scroll-margin-top: 52px; }
+.pd { background: #fff; }
+
+.buybar { position: fixed; left: 50%; bottom: 0; z-index: 20; transform: translateX(-50%); width: min(540px, 100%); display: grid; grid-template-columns: minmax(0, 1fr) 92px; gap: 8px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: rgba(244,242,238,.96); box-shadow: 0 -1px 0 var(--line); }
+.buybar[hidden] { display: none; }
+.buybar a { display: flex; justify-content: center; align-items: center; height: 50px; border-radius: 12px; font-weight: 500; }
+.buybar .k { background: #fee500; color: #191919; }
+.buybar .t { background: var(--ink); color: #fff; }
+.page { padding-bottom: 76px; }
+</style>
+<style>
+/* detail page, scoped from 스마트스토어_상세페이지 상세.html at build time */
+.pd .d{width:100%;background:var(--white);font-family:'Pretendard','Malgun Gothic',sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;word-break:keep-all;text-align:center;--white:#FFFFFF;--ivory:#F7F6F2;--line:#E2DFD8;--ink:#1A1A1A;--text:#4D4D4B;--mute:#8E8D89;--c1:#5E5A55;--c2:#6F6A63;--c3:#57534E;--acc:#5E5A55;--sage:#66796A}
+.pd *{box-sizing:border-box;margin:0;padding:0}
+.pd img{display:block;width:100%;object-fit:cover}
+.pd .r34{aspect-ratio:3/4}
+.pd .r11{aspect-ratio:1/1}
+.pd .en{font-family:Georgia,'Times New Roman',serif;font-style:italic}
+.pd .rule{width:28px;height:1px;background:var(--mute);opacity:.6;margin:16px auto}
+.pd .note{font-size:11.5px;color:var(--mute);line-height:1.8;margin-top:12px}
+.pd .h{font-size:20px;font-weight:500;letter-spacing:-.01em;line-height:1.5}
+.pd .p{font-size:14px;line-height:2.05;color:var(--text);margin-top:16px}
+.pd .sec{padding:74px 28px 68px}
+.pd .ten{font-family:Georgia,serif;font-style:italic;font-size:21px;color:#333;line-height:1.25}
+.pd .cover{background:var(--white);padding:40px 0 54px}
+.pd .cover .top{display:flex;align-items:center;justify-content:center;gap:12px;font-family:Georgia,serif;font-size:10.5px;letter-spacing:.36em;color:var(--ink)}
+.pd .cover .top i{display:block;width:34px;height:1px;background:var(--ink);opacity:.45}
+.pd .cover .sub{font-family:Georgia,serif;font-style:italic;font-size:13px;color:var(--mute);margin-top:8px}
+.pd .cover .ph{margin-top:30px}
+.pd .cover .t1{font-family:Georgia,serif;font-style:italic;font-size:44px;line-height:1.05;margin-top:40px;color:#222}
+.pd .cover .t2{font-family:Georgia,serif;font-style:italic;font-size:16px;color:var(--mute);margin-top:10px}
+.pd .cover .ko{font-size:14px;margin-top:22px;letter-spacing:.01em}
+.pd .cover .brand{font-family:'Gowun Batang',serif;font-size:16px;color:#5A5650;margin-top:6px}
+.pd .story{background:var(--ivory);padding:84px 0 74px}
+.pd .story .h1{font-size:17px;font-weight:500;line-height:1.55;margin-top:8px}
+.pd .story .wide{margin-top:34px}
+.pd .story .lines{font-size:14.5px;line-height:2.2;color:var(--text);margin-top:40px}
+.pd .story .lines b{font-weight:500;color:var(--ink)}
+.pd .toc{margin:62px 30px 0;border-top:1px solid var(--ink);text-align:left}
+.pd .toc .row{display:grid;grid-template-columns:36px 1fr auto;align-items:baseline;padding:14px 2px;border-bottom:1px solid var(--line)}
+.pd .toc .n{font-family:Georgia,serif;font-style:italic;font-size:15px;color:var(--acc)}
+.pd .toc .t{font-family:Georgia,serif;font-style:italic;font-size:18px;color:#2A2A2A}
+.pd .toc .k{font-size:12px;color:var(--mute)}
+.pd .op{color:#F6F4EF}
+.pd .op .opt{padding:58px 24px 34px}
+.pd .op .no{font-family:Georgia,serif;font-style:italic;font-size:13.5px;letter-spacing:.08em;opacity:.78}
+.pd .op h2{font-family:Georgia,serif;font-style:italic;font-weight:400;font-size:36px;line-height:1.1;margin-top:12px}
+.pd .op .ko{font-size:13.5px;margin-top:12px;opacity:.88;letter-spacing:.01em}
+.pd .op .cap{font-size:11px;padding:14px 0 30px;opacity:.82}
+.pd .op.c1{background:var(--c1)}
+.pd .op.c2{background:var(--c2)}
+.pd .op.c3{background:var(--c3)}
+.pd .real{position:relative}
+.pd .real .tag{position:absolute;left:8px;top:8px;font-family:Georgia,serif;font-style:italic;font-size:11.5px;color:#222;background:rgba(255,255,255,.88);padding:1px 8px}
+.pd .sw{margin-top:34px;text-align:left}
+.pd .sw.panel{width:66%;margin-left:auto;margin-right:auto}
+.pd .sw p{font-size:12.5px;line-height:1.6;color:#555;margin-top:9px}
+.pd .sw p b{font-weight:600;color:var(--ink);margin-right:6px}
+.pd .dip{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:34px;text-align:left}
+.pd .dip p{font-size:12px;line-height:1.55;color:#555;margin-top:8px}
+.pd .dip p b{display:block;font-weight:600;color:var(--ink)}
+.pd .rows{margin-top:26px;text-align:left;border-top:1px solid var(--line)}
+.pd .rows p{font-size:13px;line-height:1.7;color:#555;padding:12px 2px;border-bottom:1px solid var(--line)}
+.pd .rows p b{font-weight:600;color:var(--ink);margin-right:8px}
+.pd .rev{background:var(--ivory);padding-bottom:56px}
+.pd .rev .rvh{padding:74px 28px 38px}
+.pd .rev .todo{font-size:12.5px;color:#B0673C;margin-top:20px}
+.pd .rv{position:relative;margin-top:8px}
+.pd .rv img,.pd .rv .ph{width:100%;aspect-ratio:3/4}
+.pd .rv .ph{display:flex;align-items:center;justify-content:center;background:#B8AEA1;color:#F6F4EF;font-size:13px}
+.pd .rv .ph:before{content:"";position:absolute;left:10px;top:10px;right:10px;bottom:10px;border:1px dashed rgba(246,244,239,.7)}
+.pd .rv .lb{position:absolute;left:26px;top:30px;text-align:left;color:#FFF;text-shadow:0 0 10px rgba(0,0,0,.28)}
+.pd .rv .lb i{font-family:Georgia,serif;font-size:21px}
+.pd .rv .lb span{display:block;font-size:12.5px;margin-top:5px}
+.pd .rv .bx{position:absolute;left:22px;right:22px;bottom:24px;display:grid;grid-template-columns:92px 1fr;gap:12px;padding:17px 18px;background:rgba(43,40,37,.56);color:#FFF;text-align:left}
+.pd .rv .bx small{display:block;font-size:10.5px;letter-spacing:.06em;opacity:.82}
+.pd .rv .bx b{display:block;font-size:12.5px;font-weight:600;margin-top:4px}
+.pd .rv .bx p{font-size:12.5px;line-height:1.75}
+.pd .order{background:var(--white)}
+.pd .steps{margin-top:32px;border-top:1px solid var(--ink);text-align:left}
+.pd .steps .row{display:grid;grid-template-columns:44px 1fr;align-items:baseline;padding:15px 2px;border-bottom:1px solid var(--line)}
+.pd .steps .n{font-family:Georgia,serif;font-style:italic;font-size:20px;color:var(--acc)}
+.pd .steps .t{font-size:14.5px;font-weight:500}
+.pd .steps .t small{display:block;font-size:12px;font-weight:400;color:var(--mute);margin-top:2px}
+.pd .ask{margin-top:32px;padding:22px 16px;background:var(--ivory);border-top:2px solid var(--acc);font-size:14px;line-height:1.9;color:var(--ink)}
+.pd .info{background:#2B2B2A;color:#EDEBE6;padding:70px 26px 66px}
+.pd .info .en{font-size:13px;color:#A8A6A0;letter-spacing:.06em}
+.pd .info h2{font-family:Georgia,serif;font-style:italic;font-weight:400;font-size:32px;margin-top:6px}
+.pd .info dl{display:grid;grid-template-columns:76px 1fr;text-align:left;margin-top:30px;border-top:1px solid rgba(237,235,230,.5)}
+.pd .info dt,.pd .info dd{padding:13px 4px;border-bottom:1px solid rgba(237,235,230,.14);font-size:13px;line-height:1.7}
+.pd .info dt{color:#A8A6A0}
+.pd .info .todo{color:#E3A47C}
+.pd .before{padding:60px 26px 64px;background:var(--ivory)}
+.pd .before ul{list-style:none;margin-top:24px;text-align:left;border-top:1px solid var(--line)}
+.pd .before li{font-size:12.5px;line-height:1.85;color:#555;padding:12px 2px 12px 14px;border-bottom:1px solid var(--line);position:relative}
+.pd .before li:before{content:"";position:absolute;left:2px;top:22px;width:4px;height:4px;border-radius:50%;background:var(--mute)}
+.pd .endc{background:var(--sage);padding:64px 0 70px;color:#F3EFE6}
+.pd .endc img{width:210px;margin:0 auto}
+.pd .endc .r{width:44px;height:1px;background:rgba(243,239,230,.55);margin:6px auto 22px}
+.pd .endc .t1{font-family:'Gowun Batang',serif;font-size:21px;font-weight:700}
+.pd .endc .t2{font-family:'Gowun Batang',serif;font-size:13px;color:rgba(243,239,230,.85);margin-top:10px}
+.pd .d{line-height:normal}
+.pd .d img{height:auto}
+.pd .d .note{background:none;border-radius:0;padding:0}
+.pd .d .cover{aspect-ratio:auto;overflow:visible}
+.pd .d .steps{display:block;gap:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="marquee" aria-hidden="true"><span>· 카카오톡으로 주문하시면 가격과 배송 일정을 바로 안내해 드려요 · 010-8289-2979 &nbsp;&nbsp;&nbsp; · 카카오톡으로 주문하시면 가격과 배송 일정을 바로 안내해 드려요 · 010-8289-2979 &nbsp;&nbsp;&nbsp;</span></div>
+
+  <div class="gal">
+    <div class="bar"><a href="/">← 리빙쇼 홈</a><a href="/shop/">Shop</a></div>
+    <figure class="main">
+      <img id="galMain" src="media/room_stripe.jpg" alt="침실 프렌치 창 양옆에 건 줄무늬 쉬어 트리밍 커튼" style="object-position:50% 40%" fetchpriority="high">
+      <figcaption id="galCap">공간에 꾸며 본 이미지</figcaption>
+    </figure>
+    <div class="thumbs" role="group" aria-label="사진 고르기" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+      <button type="button" aria-current="true" data-src="media/room_stripe.jpg" data-pos="50% 40%" data-cap="공간에 꾸며 본 이미지"><img src="media/room_stripe.jpg" alt="침실 프렌치 창 양옆에 건 줄무늬 쉬어 트리밍 커튼"></button>
+      <button type="button" aria-current="false" data-src="media/stripe_real.jpg" data-pos="50% 40%" data-cap="실제 원단 사진"><img src="media/stripe_real.jpg" alt="줄무늬 쉬어 실제 원단" loading="lazy"></button>
+      <button type="button" aria-current="false" data-src="media/detail_top.jpg" data-pos="50% 40%" data-cap="공간에 꾸며 본 이미지 · 민자 윗단"><img src="media/detail_top.jpg" alt="민자 주름으로 링에 건 윗단" loading="lazy"></button>
+      <button type="button" aria-current="false" data-src="media/detail_edge.jpg" data-pos="50% 40%" data-cap="공간에 꾸며 본 이미지 · 밑단"><img src="media/detail_edge.jpg" alt="바닥에서 1cm쯤 띄운 밑단과 트리밍" loading="lazy"></button>
+    </div>
+  </div>
+
+  <form class="buy" id="order" onsubmit="return false">
+    <p class="eyebrow">Living Show Fabric</p>
+    <h1>트리밍 커튼 · 줄무늬 쉬어</h1>
+    <p class="desc">은은하게 비치는 화이트 바탕에 토프 그레이 세로 줄무늬가 가늘게 들어간 쉬어 커튼이에요. 창 쪽 앞선에는 토프 테이프에 그레이 니트 볼과 나무 구슬이 이어진 트리밍을 달았어요.</p>
+
+    <div class="price"><span>판매가</span><div><b>190,000원</b><small>가로 300 × 세로 230cm</small></div></div>
+
+    <div class="row2">
+      <div><label class="lbl" for="w">창 가로</label><div class="field"><input id="w" type="number" inputmode="numeric" min="30" max="3000" placeholder="선택"><em>cm</em></div></div>
+      <div><label class="lbl" for="h">창 세로</label><div class="field"><input id="h" type="number" inputmode="numeric" min="30" max="1000" placeholder="선택"><em>cm</em></div></div>
+    </div>
+    <div class="qrow"><span class="lbl" id="qtyLbl">수량</span><div class="step" role="group" aria-labelledby="qtyLbl"><button type="button" id="minus" aria-label="하나 빼기">−</button><output id="qty" aria-live="polite">수량 1</output><button type="button" id="plus" aria-label="하나 더하기">+</button></div></div>
+    <p class="hint" id="need">치수를 적어 주시면 주문 내용에 함께 담겨요. 확인한 뒤 안내해 드려요.</p>
+    <div class="sum" aria-live="polite"><b>주문 내용</b><span id="sumText"></span></div>
+
+    <div class="cta" id="cta">
+      <a class="kakao" href="http://pf.kakao.com/_xnjxnWX/chat" target="_blank" rel="noopener" data-order><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7l-1 3.6c-.1.4.3.7.6.5l4.2-2.8c.5.1 1 .1 1.5.1 5.5 0 10-3.6 10-8.1S17.5 3 12 3z"/></svg>카카오톡으로 주문하기</a>
+      
+      <a class="tel" href="tel:010-8289-2979">전화 주문 · 010-8289-2979</a>
+    </div>
+    <p class="copied" id="copied">카카오톡을 누르면 주문 내용이 복사돼요. 채팅창에 붙여 넣어 보내 주세요.</p>
+
+    <ul class="spec">
+      <li><b>사이즈</b><span>가로 300 × 세로 230cm</span></li>
+      <li><b>원단</b><span>화이트 쉬어 · 토프 그레이 세로 줄무늬</span></li>
+      <li><b>소재</b><span>폴리에스터 100%</span></li>
+      <li><b>트리밍</b><span>양쪽 (좌우 두 장, 창 쪽 앞선)</span></li>
+      <li><b>주름</b><span>상단 민자 주름 · 1.5배 주름</span></li>
+    </ul>
+  </form>
+
+  <nav class="tabs" aria-label="상품 정보" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+    <a href="#detail" aria-current="true">상세정보</a>
+    <a href="#notice">주문 전 확인</a>
+  </nav>
+
+  <div class="pd" id="detail">
+<div class="d">
+<section class="blk cover">
+  <div class="top"><i></i>LIVING SHOW FABRIC<i></i></div>
+  <div class="sub">Curtain Collection</div>
+  <div class="ph"><img loading="lazy" decoding="async" class="r34" src="media/room_stripe.jpg" alt=""></div>
+  <p class="t1">Pompom<br>Trim</p>
+  <p class="t2">on a striped sheer</p>
+  <p class="ko">트리밍 커튼 · 줄무늬 쉬어</p>
+  <p class="brand">빛을 고르는 커튼</p>
+  <p class="note" style="margin-top:22px">공간 사진은 꾸며 본 이미지예요. 원단은 실제 사진을 기준으로 봐 주세요.</p>
+</section>
+<section class="blk story">
+  <p class="ten">White · Taupe · Gray</p>
+  <p class="h1">창 양옆에<br>곧게 내려 걸었어요</p>
+  <p class="lines">하얀 쉬어 원단에<br><b>가는 토프 줄무늬</b>가 위아래로 흘러요.<br>창 쪽 앞선에 <b>트리밍</b>을 달았어요.<br>토프 테이프에 <b>그레이 니트 볼과 나무 구슬</b>이<br>한 줄로 이어져요.</p>
+  <div class="toc">
+    <div class="row"><span class="n">01</span><span class="t">Stripe Sheer</span><span class="k">줄무늬 쉬어</span></div>
+    <div class="row"><span class="n">02</span><span class="t">Details</span><span class="k">윗단 · 트리밍 · 밑단</span></div>
+    <div class="row"><span class="n">03</span><span class="t">Trim</span><span class="k">트리밍</span></div>
+  </div>
+</section>
+<section class="blk op c1">
+  <div class="opt"><p class="no">Chapter 01</p><h2>Stripe Sheer</h2><p class="ko">화이트 줄무늬 쉬어 원단</p></div>
+  <img loading="lazy" decoding="async" class="r34" src="media/stripe_real.jpg" alt="" style="display:block;width:72%;margin:0 auto">
+  <p class="cap">실제 원단 사진이에요. 펼쳐 놓고 찍었어요.</p>
+</section>
+<section class="blk sec" style="background:var(--ivory)">
+  <p class="ten" style="font-size:19px">Stripe Sheer</p>
+  <p class="h" style="margin-top:8px">빛이 비치는 줄무늬 쉬어</p>
+  <p class="p">은은하게 비치는 화이트 바탕에<br>토프 그레이 세로 줄무늬가<br>가늘게 들어간 원단이에요.<br>햇빛이 들면 줄무늬가 더 또렷해져요.</p>
+  <p class="p">상단은 <b>민자 주름</b>이라<br>봉 아래로 자연스럽게 물결이 져요.</p>
+</section>
+<section class="blk op c2">
+  <div class="opt"><p class="no">Chapter 02</p><h2>Details</h2><p class="ko">윗단은 민자, 앞선엔 트리밍</p></div>
+  <img loading="lazy" decoding="async" class="r34" src="media/detail_top.jpg" alt="">
+  <p class="cap" style="font-size:13px;padding-bottom:8px"><b>윗단</b> · 민자 주름으로 링에 걸어요.</p>
+  <p class="cap" style="font-size:13px;padding:0 0 22px"><b>트리밍</b> · 창 쪽 앞선을 따라 한 줄로 달았어요.</p>
+  <img loading="lazy" decoding="async" class="r34" src="media/detail_edge.jpg" alt="">
+  <p class="cap" style="font-size:13px;padding-bottom:8px"><b>밑단</b> · 바닥에서 1cm쯤 띄워요.</p>
+  <p class="cap" style="padding-top:14px">공간에 꾸며 본 이미지예요.<br>원단은 실제 사진을 기준으로 봐 주세요.</p>
+</section>
+<section class="blk sec" style="background:var(--ivory)">
+  <p class="en" style="font-size:13.5px;color:var(--mute);letter-spacing:.06em">Chapter 03 · Trim</p>
+  <div class="rule"></div>
+  <p class="h">트리밍</p>
+  <p class="p">토프 테이프 양옆에 크림색 지그재그 끈,<br>그 옆으로 <b>작고 길쭉한 그레이 니트 볼</b>과<br>나무 구슬이 한 알씩 달려요.</p>
+</section>
+<section class="blk" style="background:var(--ivory)">
+  <div class="before" id="notice">
+    <p class="h" style="font-size:17px">주문 전에 확인해 주세요</p>
+    <ul>
+      <li>화면과 실제 원단의 색은 다를 수 있어요.</li>
+      <li>'꾸며 본 이미지'는 공간을 연출한 사진이에요. 색과 결, 트리밍은 실제 원단 사진을 기준으로 봐 주세요.</li>
+      <li>쉬어 원단이라 빛이 비쳐요. 가림이 필요하면 상담해 주세요.</li>
+      <li>트리밍의 니트 볼과 나무 구슬은 하나씩 단 장식이라 간격이 조금씩 달라요.</li>
+      <li>침대와 침구, 조명, 소품은 상품에 들어 있지 않아요.</li>
+    </ul>
+  </div>
+  <div class="endc" style="aspect-ratio:3/4;display:flex;flex-direction:column;justify-content:center;padding:0 0 12px">
+    <img loading="lazy" decoding="async" src="media/logo_end.jpg" alt="LIVING SHOW FABRIC" style="width:236px">
+    <div class="r"></div>
+    <p class="t1">빛을 고르는 커튼</p>
+    <p class="t2">트리밍 커튼 · 줄무늬 쉬어</p>
+  </div>
+</section>
+</div>
+  </div>
+
+  <section id="contact" class="visit">
+    <h2>Contact</h2>
+    <p class="lead">주문과 상담은 카카오톡·전화로 받아요</p>
+    <ul class="list">
+      <li><b>주문·상담</b><span>010-8289-2979<small>카카오톡 1:1 상담</small></span></li>
+    </ul>
+    <div class="links" style="padding:16px 0 0">
+      <a class="kakao" href="http://pf.kakao.com/_xnjxnWX/chat">카카오톡 1:1 상담 <small>창 사진을 보내 주세요</small></a>
+      <a class="dark" href="tel:010-8289-2979">전화 주문 <small>010-8289-2979</small></a>
+      <a href="/shop/">다른 상품 보기 <small>리빙쇼 Shop</small></a>
+    </div>
+  </section>
+
+  <footer>
+    <nav aria-label="리빙쇼 페이지"><a href="/">홈</a><a href="/shop/">Shop</a><a href="/fabric/">커튼·블라인드</a><a href="/furniture/">가구·소품</a><a href="/styling/">시공 사례</a><a href="/stay/">숙소 세팅</a><a href="/visit/">방문</a><a href="/terms/">이용약관</a><a href="/privacy/">개인정보처리방침</a></nav>
+    <div class="logo">LIVING SHOW</div>
+    상호 리빙쇼 제주 · 사업자등록번호 101-03-52194<br>제주특별자치도 제주시 해안마을서4길 131, 마미포유 3층 · 010-8289-2979
+  </footer>
+</div>
+
+<div class="buybar" id="buybar" hidden>
+  <a class="k" href="http://pf.kakao.com/_xnjxnWX/chat" target="_blank" rel="noopener" data-order>카카오톡으로 주문하기</a>
+  <a class="t" href="tel:010-8289-2979">전화</a>
+</div>
+
+<script type="application/json" id="cfg">{"name":"트리밍 커튼 · 줄무늬 쉬어","unit":"","qty":1,"size":"300 × 230cm","calc":{"type":"record","label":"창 가로","label2":"창 세로"},"groups":[],"addons":[]}</script>
+<script>
+(function () {
+  var C = JSON.parse(document.getElementById('cfg').textContent);
+
+  /* gallery */
+  var main = document.getElementById('galMain'), cap = document.getElementById('galCap');
+  var thumbs = document.querySelectorAll('.thumbs button');
+  thumbs.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var im = b.querySelector('img');
+      main.src = b.dataset.src; main.alt = im.alt; main.style.objectPosition = b.dataset.pos; cap.textContent = b.dataset.cap;
+      thumbs.forEach(function (x) { x.setAttribute('aria-current', x === b ? 'true' : 'false'); });
+    });
+  });
+
+  /* order: options, measurements, amount → summary, copied before Kakao opens */
+  var form = document.getElementById('order'), qtyEl = document.getElementById('qty'), needEl = document.getElementById('need');
+  var w = document.getElementById('w'), h = document.getElementById('h');
+  var calc = C.calc || {}, unit = C.unit || '', width = calc.type === 'width';
+  var MAXQ = width ? calc.max : 20, qty = C.qty || 1, manual = false, capped = false, summary = '';
+  function need(cm) { return Math.max(1, Math.ceil((cm - calc.overlap) / (calc.sheet - calc.overlap))); }
+  function picked() {
+    return (C.groups || []).map(function (g, i) {
+      var el = form.querySelector('input[name="g' + i + '"]:checked');
+      return el ? g.items[+el.value] : g.items[0];
+    });
+  }
+  function count(n) { return unit ? n + unit : '수량 ' + n; }
+  function render() {
+    var p = picked(), parts = [], size = C.size || '';
+    p.forEach(function (it, i) {
+      var hint = document.getElementById('hint' + i); if (hint) hint.textContent = it.hint || '';
+      parts.push(it.line || it.v); if (it.size) size = it.size;
+      if (!manual && it.qty) qty = it.qty;
+    });
+    var cm = w ? parseInt(w.value, 10) : NaN, ok = cm >= 30;
+    if (width) {
+      var big = ok && need(cm) > MAXQ;
+      if (ok && !manual) qty = Math.min(MAXQ, need(cm));
+      qtyEl.textContent = big && !manual ? '상담' : qty + unit;
+      needEl.textContent = big ? '창 너비 ' + cm + 'cm예요. ' + calc.wide
+        : capped ? MAXQ + unit + '(창 너비 ' + (calc.sheet * MAXQ - calc.overlap * (MAXQ - 1)) + 'cm)까지 바로 주문할 수 있어요. ' + calc.wide
+        : ok ? '창 너비 ' + cm + 'cm에는 ' + need(cm) + unit + '이면 돼요. 옆 ' + unit + '과 ' + calc.overlap + 'cm씩 겹쳐 거는 기준이에요.'
+        : '창 너비를 넣으면 필요한 ' + (unit === '폭' ? '폭 수' : '장수') + '를 알려 드려요.';
+      if (ok) parts.push('창 너비 ' + cm + 'cm');
+      parts.push(big && !manual ? '사이즈 상담 요청' : qty + unit + ' (' + size + ')');
+    } else {
+      qtyEl.textContent = count(qty);
+      var hh = h ? parseInt(h.value, 10) : NaN;
+      if (ok) parts.push(calc.label + ' ' + cm + 'cm');
+      if (hh >= 30) parts.push(calc.label2 + ' ' + hh + 'cm');
+      parts.push(count(qty) + (size ? ' (' + size + ')' : ''));
+    }
+    form.querySelectorAll('input[name=addon]:checked').forEach(function (a) { parts.push(C.addons[+a.value].line || C.addons[+a.value].v); });
+    var line = parts.join(' · ');
+    document.getElementById('sumText').textContent = line;
+    summary = '[리빙쇼 Shop 주문]\n' + C.name + '\n' + line + '\n' + location.href.split('#')[0].split('?')[0];
+  }
+  form.addEventListener('change', function (e) { if (/^g\d/.test(e.target.name)) manual = false; render(); });
+  [w, h].forEach(function (el) { if (el) el.addEventListener('input', function () { if (el === w) { manual = false; capped = false; } render(); }); });
+  document.getElementById('minus').addEventListener('click', function () { manual = true; capped = false; qty = Math.max(1, qty - 1); render(); });
+  document.getElementById('plus').addEventListener('click', function () { manual = true; capped = width && qty >= MAXQ; qty = Math.min(MAXQ, qty + 1); render(); });
+  render();
+
+  var msg = document.getElementById('copied');
+  document.querySelectorAll('[data-order]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(summary).then(function () {
+          msg.textContent = '주문 내용을 복사했어요. 카카오톡 채팅창에 붙여 넣어 보내 주세요.'; msg.classList.add('on');
+        }, function () {});
+      }
+    });
+  });
+
+  /* tabs follow the scroll; order bar appears once the buy buttons scroll away */
+  var tabs = document.querySelectorAll('.tabs a');
+  var targets = Array.prototype.map.call(tabs, function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+  var bar = document.getElementById('buybar'), cta = document.getElementById('cta');
+  function onScroll() {
+    var y = window.scrollY + 80, cur = 0;
+    targets.forEach(function (t, i) { if (t && t.getBoundingClientRect().top + window.scrollY <= y) cur = i; });
+    tabs.forEach(function (a, i) { a.setAttribute('aria-current', i === cur ? 'true' : 'false'); });
+    bar.hidden = cta.getBoundingClientRect().bottom > 0;
+  }
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+})();
+</script>
+</body>
+</html>
