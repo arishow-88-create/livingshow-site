@@ -162,7 +162,7 @@ section.white { background: var(--paper); }
 /* same gentle zoom as the Spaces cards, for every photo from Showroom down */
 .edit .big img, .edit .card .small img, .ba .ph img, .stay .photo img, .stay .duo img, .obj .ph img, .visit .ph img, .insta .grid img { transition: transform .8s; }
 @media (hover: hover) {
-  .edit .big:hover img, .edit .card .small:hover img, .ba .ph:hover img, .stay .photo:hover img, .stay .duo div:hover img, .obj:hover .ph img, .visit .ph:hover img, .insta .grid div:hover img { transform: scale(1.03); }
+  .edit .big:hover img, .edit .card .small:hover img, .ba .ph:hover img, .stay .photo:hover img, .stay .duo div:hover img, .obj:hover .ph img, .visit .ph:hover img, .insta .grid a:hover img { transform: scale(1.03); }
 }
 @media (prefers-reduced-motion: reduce) { .space .ph img, .edit .big img, .edit .card .small img, .ba .ph img, .stay .photo img, .stay .duo img, .obj .ph img, .visit .ph img, .insta .grid img { transition: none; transform: none !important; } }
 .space .ph.stack { display: grid; grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 4px; }
@@ -254,7 +254,7 @@ section.white { background: var(--paper); }
 .insta { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 40px; align-items: center; }
 .insta .handle { font-family: var(--font-en); font-size: clamp(2.4rem, 5.2vw, 4rem); line-height: 1.05; margin: 10px 0 0; word-break: break-all; }
 .insta .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
-.insta .grid div { aspect-ratio: 1 / 1; overflow: hidden; }
+.insta .grid a { aspect-ratio: 1 / 1; overflow: hidden; }
 @media (max-width: 800px) { .insta { grid-template-columns: 1fr; } .insta .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* footer */
@@ -508,10 +508,10 @@ footer .legal a { text-decoration: underline; }
         <a class="handle" href="https://www.instagram.com/livingshow_fabric/">@livingshow_<br>fabric</a>
       </div>
       <div class="grid">
-        <div><img src="img/insta-1.jpg" alt="패턴 아트 패널과 쉬폰 커튼을 단 침실"></div>
-        <div><img src="img/insta-2.jpg" alt="거실 통창에 단 화이트 쉬폰 커튼"></div>
-        <div><img src="img/insta-3.jpg" alt="종이 등과 좌식 테이블을 둔 독채 객실"></div>
-        <div><img src="img/insta-4.jpg" alt="리빙쇼 스타일 카드: 커튼, 블라인드, 침구, 러그와 쿠션"></div>
+        <a href="shop/linen-tape-roman/index.html" target="_blank" rel="noopener"><img loading="lazy" src="shop/linen-tape-roman/media/cover_ov.jpg" alt="나무 실루엣 테이프 로만쉐이드 상세 보기 (새 탭)"></a>
+        <a href="shop/pompom-linen-curtain/index.html" target="_blank" rel="noopener"><img loading="lazy" src="shop/pompom-linen-curtain/media/room_arch.jpg" alt="방울 술 테이프 린넨 결 커튼 상세 보기 (새 탭)"></a>
+        <a href="shop/embossed-bias-curtain/index.html" target="_blank" rel="noopener"><img loading="lazy" src="shop/embossed-bias-curtain/media/room.jpg" alt="블랙 바이어스 엠보싱 화이트 커튼 상세 보기 (새 탭)"></a>
+        <a href="shop/flower-cloud/index.html" target="_blank" rel="noopener"><img loading="lazy" src="shop/flower-cloud/media/cover.jpg" alt="플라워 번아웃 투톤 커튼과 망사 구름쉐이드 상세 보기 (새 탭)"></a>
       </div>
     </div>
   </section>
