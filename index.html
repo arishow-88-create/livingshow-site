@@ -104,6 +104,22 @@ body.menu-open .kakao-fab { display: none; }
   .menu-btn { display: inline-flex; }
 }
 @media (max-width: 700px) { .hcta { display: none; } }
+/* phone and tablet: the main menu is also shown as one row right under the logo (the full list stays behind the three lines) */
+.mbar { display: none; }
+@media (max-width: 900px) {
+  html { scroll-padding-top: 46px; }
+  .mbar { display: flex; justify-content: center; gap: clamp(8px, 5vw, 48px); padding: 0 max(20px, env(safe-area-inset-right, 0px)) 0 max(20px, env(safe-area-inset-left, 0px)); background: rgba(26,24,22,.36); -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); transition: background .3s; overflow-x: auto; scrollbar-width: none; }
+  .mbar::-webkit-scrollbar { display: none; }
+  .mbar a { display: grid; justify-items: center; align-content: center; gap: 1px; min-height: 52px; font-family: var(--font-en); font-size: clamp(.78rem, 3.95vw, 1.1rem); line-height: 1.3; white-space: nowrap; }
+  .mbar small { font-family: var(--font-kr); font-size: clamp(.62rem, 3.2vw, .82rem); line-height: 1.35; }
+  header.site.solid { background: var(--paper); }
+  header.site.solid .mbar { background: none; border-top: 1px solid var(--line); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  header.site.solid .mbar a { min-height: 46px; }
+  header.site.solid .mbar small { color: var(--soft); }
+  body.menu-open .mbar { display: none; }
+}
+@media (max-width: 480px) { .mbar { justify-content: space-between; gap: 6px; } }
+@media (max-width: 900px) and (max-height: 480px) { header.site.solid .mbar { display: none; } }
 
 /* hero: hotel-style. One full-bleed frame; room photos crossfade slowly with a slight zoom.
    The first photo is already showing at load (negative delay), so there is no dark frame. */
@@ -295,23 +311,29 @@ footer .legal a { text-decoration: underline; }
     </a>
     <nav class="gnb" aria-label="주 메뉴">
       <a href="/fabric/">Fabric</a>
+      <a href="/shop/">Shop</a>
       <a href="/stay/">Pension &amp; Hotel</a>
       <a href="/furniture/">Furniture</a>
       <a href="/styling/">Styling</a>
-      <a href="/shop/">Shop</a>
       <a href="/visit/">Visit</a>
     </nav>
     <a class="hcta" href="/visit/">방문 예약</a>
     <button class="menu-btn" id="menuBtn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
   </div>
+  <nav class="mbar" aria-label="바로가기 메뉴">
+    <a href="/fabric/">Fabric<small>커튼·블라인드</small></a>
+    <a href="/shop/">Shop<small>온라인 주문</small></a>
+    <a href="/stay/">Pension &amp; Hotel<small>펜션·호텔 객실</small></a>
+    <a href="/furniture/">Furniture<small>가구·소품</small></a>
+  </nav>
 </header>
 
 <nav class="mnav" id="mnav" aria-label="모바일 메뉴" hidden>
   <a class="item" href="/fabric/">Fabric <small>커튼·블라인드</small></a>
+  <a class="item" href="/shop/">Shop <small>온라인 주문</small></a>
   <a class="item" href="/stay/">Pension &amp; Hotel <small>펜션·호텔 객실 세팅</small></a>
   <a class="item" href="/furniture/">Furniture <small>가구·소품</small></a>
   <a class="item" href="/styling/">Styling <small>커튼 시공 사례</small></a>
-  <a class="item" href="/shop/">Shop <small>온라인 주문</small></a>
   <a class="item" href="/visit/">Visit <small>오시는 길</small></a>
   <a class="pill" href="/visit/">+ 방문 예약</a>
 </nav>
