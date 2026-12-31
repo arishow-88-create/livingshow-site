@@ -71,7 +71,7 @@ h2.title { font-family: var(--font-en); font-weight: 400; font-size: clamp(2.4re
 .notice { background: var(--sage); color: #fff; font-size: 0.9rem; text-align: center; padding: 9px max(16px, env(safe-area-inset-right, 0px)) 9px max(16px, env(safe-area-inset-left, 0px)); font-weight: 400; }
 body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--paper); }
 header.site { position: fixed; left: 0; right: 0; top: calc(env(safe-area-inset-top, 0px) + var(--noticeH, 40px)); z-index: 20; transition: background .3s, color .3s, top .3s, box-shadow .3s; color: #fff; }
-header.site.solid { top: env(safe-area-inset-top, 0px); background: rgba(255,255,255,0.97); color: var(--ink); box-shadow: 0 1px 0 var(--line); }
+header.site.solid { top: env(safe-area-inset-top, 0px); background: var(--paper); color: var(--ink); box-shadow: 0 1px 0 var(--line); }
 header.site .wrap { display: flex; align-items: center; gap: 28px; height: 84px; }
 header.site.solid .wrap { height: 64px; }
 .logo { display: flex; align-items: center; gap: 10px; flex: 0 0 auto; }
@@ -79,8 +79,11 @@ header.site.solid .wrap { height: 64px; }
 .logo .word { display: grid; line-height: 1; }
 .logo b { font-family: var(--font-en); font-weight: 400; font-size: 1.75rem; letter-spacing: 0.04em; }
 .logo small { font-family: var(--font-en); font-size: 0.62rem; letter-spacing: 0.3em; text-align: right; margin-top: 3px; opacity: .85; }
-nav.gnb { flex: 1; display: flex; justify-content: center; gap: clamp(14px, 3vw, 40px); font-family: var(--font-en); font-size: 1.08rem; }
-nav.gnb a { opacity: .95; }
+nav.gnb { flex: 1; display: flex; justify-content: center; gap: clamp(14px, 2.6vw, 38px); font-family: var(--font-en); font-size: 1.08rem; }
+nav.gnb a { display: grid; justify-items: center; gap: 2px; line-height: 1.25; white-space: nowrap; opacity: .95; }
+nav.gnb small { font-family: var(--font-kr); font-size: .86rem; line-height: 1.35; }
+header.site:not(.solid) nav.gnb { text-shadow: 0 0 10px rgba(26,24,22,.6), 0 1px 3px rgba(26,24,22,.35); }
+header.site.solid nav.gnb small { color: var(--soft); }
 nav.gnb a:hover { opacity: .65; }
 .hcta { font-size: 0.86rem; font-weight: 400; }
 .menu-btn { display: none; flex-direction: column; justify-content: center; gap: 6px; width: 40px; height: 40px; margin-right: -8px; padding: 8px; background: none; border: 0; color: inherit; cursor: pointer; }
@@ -96,6 +99,12 @@ nav.gnb a:hover { opacity: .65; }
 body.menu-open { overflow: hidden; }
 body.menu-open .kakao-fab { display: none; }
 @media (prefers-reduced-motion: reduce) { .menu-btn span { transition: none; } }
+@media (min-width: 901px) and (max-width: 1060px) {
+  header.site .wrap { gap: 18px; }
+  .logo b { font-size: 1.5rem; }
+  nav.gnb { gap: clamp(12px, 1.9vw, 20px); font-size: 1rem; }
+  nav.gnb small { font-size: .76rem; }
+}
 @media (max-width: 900px) {
   nav.gnb { display: none; }
   header.site .wrap { gap: 16px; height: 64px; }
@@ -112,7 +121,6 @@ body.menu-open .kakao-fab { display: none; }
   .mbar::-webkit-scrollbar { display: none; }
   .mbar a { display: grid; justify-items: center; align-content: center; gap: 1px; min-height: 52px; font-family: var(--font-en); font-size: clamp(.78rem, 3.95vw, 1.1rem); line-height: 1.3; white-space: nowrap; }
   .mbar small { font-family: var(--font-kr); font-size: clamp(.62rem, 3.2vw, .82rem); line-height: 1.35; }
-  header.site.solid { background: var(--paper); }
   header.site.solid .mbar { background: none; border-top: 1px solid var(--line); -webkit-backdrop-filter: none; backdrop-filter: none; }
   header.site.solid .mbar a { min-height: 46px; }
   header.site.solid .mbar small { color: var(--soft); }
@@ -310,12 +318,12 @@ footer .legal a { text-decoration: underline; }
       <span class="word"><b>LIVING SHOW</b><small>in JEJU</small></span>
     </a>
     <nav class="gnb" aria-label="주 메뉴">
-      <a href="/fabric/">Fabric</a>
-      <a href="/shop/">Shop</a>
-      <a href="/stay/">Pension &amp; Hotel</a>
-      <a href="/furniture/">Furniture</a>
-      <a href="/styling/">Styling</a>
-      <a href="/visit/">Visit</a>
+      <a href="/fabric/">Fabric<small>커튼·블라인드</small></a>
+      <a href="/shop/">Shop<small>온라인 주문</small></a>
+      <a href="/stay/">Pension &amp; Hotel<small>펜션·호텔 객실</small></a>
+      <a href="/furniture/">Furniture<small>가구·소품</small></a>
+      <a href="/styling/">Styling<small>시공 사례</small></a>
+      <a href="/visit/">Visit<small>오시는 길</small></a>
     </nav>
     <a class="hcta" href="/visit/">방문 예약</a>
     <button class="menu-btn" id="menuBtn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mnav"><span></span><span></span><span></span></button>
