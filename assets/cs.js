@@ -1,7 +1,7 @@
 // Shop inquiry auto-reply (livingshow.kr/shop/ and /shop/roman-shade/). Operating notes: 문의_자동응답/운영기준.md
 // - Runs in the visitor's browser only. Nothing typed here is sent or stored; a person gets it when the visitor pastes it into Kakao.
 // - It answers from TOPICS and nothing else. Anything it does not recognise goes to a person instead of being guessed.
-// - The price comes from $price in site_build/build_shop.ps1 (data-price on the script tag), so it is written in one place.
+// - The price comes from site_src/shop_products.json (build_shop.ps1 puts it into data-price on the script tag), so it is written in one place.
 (function () {
   'use strict';
 
@@ -54,7 +54,7 @@
     price: { chip: '가격', ask: true, talk: true, next: ['size', 'ship', 'order'], not: /얼마나(?!해|하|드|될|되|나와)|(배송비|택배비)(는|가)?얼마/,
       keys: ['가격', '얼마', '비용', '금액', '견적', '단가', '판매가', '할인', '세일', '비싸', '저렴'],
       a: function (c) {
-        return (c.price ? '한 장(150 × 235cm)에 ' + c.price + '이에요.' : '가격은 원단과 장수를 확인하고 상담에서 알려 드려요.') + (c.width ? '' : ' 창 너비를 cm로 적어 주시면 몇 장이 필요한지 바로 계산해 드릴게요.');
+        return (c.price ? '한 장(150 × 235cm)에 ' + c.price + '이에요. 다른 상품은 상품 페이지에 적힌 가격을 봐 주시고, ‘가격 상담’으로 된 상품은 상담에서 알려 드려요.' : '가격은 원단과 장수를 확인하고 상담에서 알려 드려요.') + (c.width ? '' : ' 창 너비를 cm로 적어 주시면 몇 장이 필요한지 바로 계산해 드릴게요.');
       } },
     size: { chip: '몇 장이 필요해요?', ask: true, next: ['measure', 'height', 'price'],
       keys: ['몇장', '장수', '몇개', '너비', '넓이', '가로', '사이즈', '크기', '치수', '규격', '큰창', '넓은창', '통창'],

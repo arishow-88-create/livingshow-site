@@ -40,7 +40,15 @@
                   "name":  "리빙쇼"
               },
     "url":  "https://livingshow.kr/shop/linen-tape-roman/",
-    "size":  "150 × 235cm"
+    "size":  "150 × 235cm",
+    "offers":  {
+                   "@type":  "AggregateOffer",
+                   "priceCurrency":  "KRW",
+                   "lowPrice":  180000,
+                   "highPrice":  250000,
+                   "offerCount":  2,
+                   "url":  "https://livingshow.kr/shop/linen-tape-roman/"
+               }
 }
 </script>
 <style>
@@ -64,6 +72,10 @@
 .price div { text-align: right; }
 .price b { display: block; font-size: 1.15rem; font-weight: 500; }
 .price small { display: block; color: var(--soft); font-size: 0.8rem; }
+.price ul { margin: 0 0 4px; padding: 0; list-style: none; }   /* one line per option when the prices differ */
+.price li { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; }
+.price li span { font-size: 0.92rem; text-align: left; word-break: keep-all; }
+.price .ask { color: var(--soft); font-size: 0.98rem; }
 .buy .opt { margin: 18px 0 0; padding: 0; border: 0; }   /* .buy: the details use .opt for their chapter bands */
 .buy .opt legend { display: block; padding: 0; margin-bottom: 8px; font-weight: 500; font-size: 0.95rem; }
 .pills { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -228,7 +240,7 @@
     <h1>나무 실루엣 린넨 스타일 · 테이프 로만쉐이드</h1>
     <p class="desc">아이보리 린넨 스타일 바탕에 그레이 톤 나무 실루엣을 프린트하고, 양쪽 가장자리 안쪽에 차콜 그레이 그로그랭 테이프를 세로로 두 줄 둘렀어요. 한 폭 150 × 235cm 완성품이에요.</p>
 
-    <div class="price"><span>판매가</span><div><b>상담 후 안내</b><small>카카오톡·전화로 바로 알려 드려요</small></div></div>
+    <div class="price"><span>판매가</span><div><ul><li><span>테이프 로만</span><b>250,000원</b></li><li><span>무지 린넨 스타일 로만</span><b>180,000원</b></li><li><span>쿠션 1개</span><b>40,000원</b></li></ul><small>1폭 150 × 235cm · 쿠션 45 × 45cm</small><small>배송비는 따로 안내</small></div></div>
 
     <fieldset class="opt">
       <legend>원단</legend>
@@ -418,12 +430,13 @@
     <dt>테이프</dt><dd>차콜 그레이 그로그랭 테이프 2줄</dd>
     <dt>판매</dt><dd>폭마다 따로 (테이프 로만 · 무지 린넨 스타일 로만)</dd>
     <dt>제작</dt><dd>완성품 (맞춤 제작 아님)</dd>
-    <dt>소재</dt><dd data-info="6|소재" data-hint="">폴리에스터 100%</dd>
-    <dt>제조국</dt><dd data-info="7|제조국" data-hint="">중국 (OEM)</dd>
-    <dt>작동</dt><dd data-info="8|작동" data-hint="구슬줄인지 전동인지">수동</dd>
-    <dt>구성</dt><dd data-info="9|구성" data-hint="레일·부속 포함 여부">레일 · 부속 포함</dd>
-    <dt>비침</dt><dd data-info="10|비침" data-hint="">중간 빛 차단</dd>
-    <dt>세탁</dt><dd data-info="11|세탁" data-hint="">세탁망 · 찬물 울코스 · 자연건조</dd>
+    <dt>가격</dt><dd data-info="6|가격" data-hint="">테이프 로만 1폭 250,000원<br>무지 린넨 스타일 로만 1폭 180,000원<br>쿠션 45×45cm 1개 40,000원</dd>
+    <dt>소재</dt><dd data-info="7|소재" data-hint="">폴리에스터 100%</dd>
+    <dt>제조국</dt><dd data-info="8|제조국" data-hint="">중국 (OEM)</dd>
+    <dt>작동</dt><dd data-info="9|작동" data-hint="구슬줄인지 전동인지">수동</dd>
+    <dt>구성</dt><dd data-info="10|구성" data-hint="레일·부속 포함 여부">레일 · 부속 포함</dd>
+    <dt>비침</dt><dd data-info="11|비침" data-hint="">중간 빛 차단</dd>
+    <dt>세탁</dt><dd data-info="12|세탁" data-hint="">세탁망 · 찬물 울코스 · 자연건조</dd>
   </dl>
 </section>
 <section class="blk" style="background:var(--ivory)">

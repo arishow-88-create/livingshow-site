@@ -40,7 +40,15 @@
                   "name":  "리빙쇼"
               },
     "url":  "https://livingshow.kr/shop/white-roman/",
-    "size":  "150 × 235cm"
+    "size":  "150 × 235cm",
+    "offers":  {
+                   "@type":  "AggregateOffer",
+                   "priceCurrency":  "KRW",
+                   "lowPrice":  175000,
+                   "highPrice":  250000,
+                   "offerCount":  2,
+                   "url":  "https://livingshow.kr/shop/white-roman/"
+               }
 }
 </script>
 <style>
@@ -64,6 +72,10 @@
 .price div { text-align: right; }
 .price b { display: block; font-size: 1.15rem; font-weight: 500; }
 .price small { display: block; color: var(--soft); font-size: 0.8rem; }
+.price ul { margin: 0 0 4px; padding: 0; list-style: none; }   /* one line per option when the prices differ */
+.price li { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; }
+.price li span { font-size: 0.92rem; text-align: left; word-break: keep-all; }
+.price .ask { color: var(--soft); font-size: 0.98rem; }
 .buy .opt { margin: 18px 0 0; padding: 0; border: 0; }   /* .buy: the details use .opt for their chapter bands */
 .buy .opt legend { display: block; padding: 0; margin-bottom: 8px; font-weight: 500; font-size: 0.95rem; }
 .pills { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -231,7 +243,7 @@
     <h1>차콜 그레이 테이프 · 무지 화이트 로만쉐이드</h1>
     <p class="desc">가운데 한 장에만 차콜 그레이 테이프 두 줄, 양옆은 무지로 맞춘 로만쉐이드예요. 세 장 모두 같은 화이트 무지 원단이고, 한 장 150 × 235cm 완성품이라 창 너비에 맞춰 장수만 고르면 돼요.</p>
 
-    <div class="price"><span>판매가</span><div><b>상담 후 안내</b><small>카카오톡·전화로 바로 알려 드려요</small></div></div>
+    <div class="price"><span>판매가</span><div><ul><li><span>테이프 로만</span><b>250,000원</b></li><li><span>무지 로만</span><b>175,000원</b></li><li><span>쿠션 1개</span><b>40,000원</b></li></ul><small>1장 150 × 235cm · 쿠션 45 × 45cm</small><small>배송비는 따로 안내</small></div></div>
 
     <fieldset class="opt">
       <legend>구성</legend>
@@ -261,7 +273,7 @@
       <li><b>사이즈</b><span>가로 150cm × 세로 235cm (1장)</span></li>
       <li><b>디자인</b><span>가운데 로만: 차콜 그레이 테이프 2줄 · 양옆 로만: 테이프 없는 무지</span></li>
       <li><b>원단</b><span>화이트 무지 (세 장 모두 같은 원단)</span></li>
-      <li><b>쿠션</b><span>45×45cm 세트 · 패키지 구성과 가격은 상담 때 안내</span></li>
+      <li><b>쿠션</b><span>45×45cm · 2종 · 패키지 구성은 상담 때 안내</span></li>
       <li><b>배송</b><span>전국 배송 완성품</span></li>
     </ul>
   </form>
@@ -434,11 +446,12 @@
     <dt>판매</dt><dd>로만쉐이드 + 쿠션 패키지 예정 (가격 따로 안내)</dd>
     <dt>사이즈</dt><dd>가로 150cm × 세로 235cm (1장)<br>창 너비에 맞춰 1~3장 · 4장 이상은 상담 후 안내</dd>
     <dt>배송</dt><dd>전국 배송 완성품</dd>
-    <dt>소재</dt><dd data-info="7|소재" data-hint="">폴리에스터 100%</dd>
-    <dt>제조국</dt><dd data-info="8|제조국" data-hint="">중국 (OEM)</dd>
-    <dt>작동</dt><dd data-info="9|작동" data-hint="사진에는 구슬줄">수동</dd>
-    <dt>비침</dt><dd data-info="10|비침" data-hint="">중간 빛 차단</dd>
-    <dt>세탁</dt><dd data-info="11|세탁" data-hint="">세탁망 · 찬물 울코스 · 자연건조</dd>
+    <dt>가격</dt><dd data-info="7|가격" data-hint="">테이프 로만 1장 250,000원<br>무지 로만 1장 175,000원<br>쿠션 45×45cm 1개 40,000원</dd>
+    <dt>소재</dt><dd data-info="8|소재" data-hint="">폴리에스터 100%</dd>
+    <dt>제조국</dt><dd data-info="9|제조국" data-hint="">중국 (OEM)</dd>
+    <dt>작동</dt><dd data-info="10|작동" data-hint="사진에는 구슬줄">수동</dd>
+    <dt>비침</dt><dd data-info="11|비침" data-hint="">중간 빛 차단</dd>
+    <dt>세탁</dt><dd data-info="12|세탁" data-hint="">세탁망 · 찬물 울코스 · 자연건조</dd>
   </dl>
 </section>
 <section class="blk" style="background:var(--ivory)">

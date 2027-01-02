@@ -30,7 +30,8 @@
   "image": ["https://livingshow.kr/shop/roman-shade/media/og.jpg", "https://livingshow.kr/shop/roman-shade/media/clean_leaf.jpg", "https://livingshow.kr/shop/roman-shade/media/tex_plain.jpg"],
   "brand": { "@type": "Brand", "name": "리빙쇼" },
   "size": "150 × 235cm",
-  "url": "https://livingshow.kr/shop/roman-shade/"
+  "url": "https://livingshow.kr/shop/roman-shade/",
+  "offers": {"@type":"Offer","priceCurrency":"KRW","price":265000,"url":"https://livingshow.kr/shop/roman-shade/"}
 }
 </script>
 <style>
@@ -56,6 +57,10 @@
 .price div { text-align: right; }
 .price b { display: block; font-size: 1.15rem; font-weight: 500; }
 .price small { display: block; color: var(--soft); font-size: 0.8rem; }
+.price ul { margin: 0 0 4px; padding: 0; list-style: none; }   /* one line per option when the prices differ */
+.price li { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; }
+.price li span { font-size: 0.92rem; text-align: left; word-break: keep-all; }
+.price .ask { color: var(--soft); font-size: 0.98rem; }
 .opt { margin: 18px 0 0; padding: 0; border: 0; }
 .opt legend, .opt .lbl { display: block; padding: 0; margin-bottom: 8px; font-weight: 500; font-size: 0.95rem; }
 .pills { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -224,7 +229,7 @@
     <h1>나뭇잎 번아웃 · 무지 화이트 로만쉐이드</h1>
     <p class="desc">잎 무늬가 비치는 나뭇잎 번아웃과 결이 도톰한 샤넬지 무지 화이트. 한 장 150 × 235cm 완성품이라 창 너비에 맞춰 장수만 고르면 돼요.</p>
 
-    <div class="price"><span>판매가</span><div><b>상담 후 안내</b><small>카카오톡·전화로 바로 알려 드려요</small></div></div>
+    <div class="price"><span>판매가</span><div><ul><li><span>나뭇잎 번아웃</span><b>265,000원</b></li><li><span>무지 화이트</span><b class="ask">가격 상담</b></li><li><span>쿠션 1개</span><b>40,000원</b></li></ul><small>1장 150 × 235cm · 쿠션 45 × 45cm</small><small>배송비는 따로 안내</small></div></div>
 
     <fieldset class="opt">
       <legend>원단</legend>
@@ -416,10 +421,11 @@
     <dt>원단</dt><dd>나뭇잎 번아웃 · 무지 화이트(샤넬지)</dd>
     <dt>비침</dt><dd>얇게 비치는 원단 (암막 아님)</dd>
     <dt>제작</dt><dd>완성품 (맞춤 제작 아님)</dd>
-    <dt>소재</dt><dd data-info="5|소재" data-hint="">폴리에스터 100%</dd>
-    <dt>제조국</dt><dd data-info="6|제조국" data-hint="">중국 (OEM)</dd>
-    <dt>구성</dt><dd data-info="7|구성" data-hint="레일·부속 포함 여부">레일 · 부속 포함</dd>
-    <dt>세탁</dt><dd data-info="8|세탁" data-hint="">세탁망 · 찬물 울코스 · 자연건조</dd>
+    <dt>가격</dt><dd data-info="5|가격" data-hint="">나뭇잎 번아웃 1장 265,000원<br>무지 화이트는 상담 후 안내<br>쿠션 45×45cm 1개 40,000원</dd>
+    <dt>소재</dt><dd data-info="6|소재" data-hint="">폴리에스터 100%</dd>
+    <dt>제조국</dt><dd data-info="7|제조국" data-hint="">중국 (OEM)</dd>
+    <dt>구성</dt><dd data-info="8|구성" data-hint="레일·부속 포함 여부">레일 · 부속 포함</dd>
+    <dt>세탁</dt><dd data-info="9|세탁" data-hint="">세탁망 · 찬물 울코스 · 자연건조</dd>
   </dl>
 </section>
 <section class="blk" style="background:var(--ivory)">
@@ -541,6 +547,6 @@
   window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
 })();
 </script>
-<script src="/assets/cs.js" data-price="" defer></script>
+<script src="/assets/cs.js" data-price="나뭇잎 번아웃 265,000원" defer></script>
 </body>
 </html>
