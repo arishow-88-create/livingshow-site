@@ -12,7 +12,7 @@
 <meta property="og:site_name" content="리빙쇼 제주">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="블랙 바이어스 커튼 · 엠보싱 화이트 | 리빙쇼">
-<meta property="og:description" content="1.5배 민자 주름 · 구름 쉐이드 150 × 235cm">
+<meta property="og:description" content="커튼 300 × 235cm · 구름 쉐이드 150 × 235cm">
 <meta property="og:url" content="https://livingshow.kr/shop/embossed-bias-curtain/">
 <meta property="og:image" content="https://livingshow.kr/shop/embossed-bias-curtain/media/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -39,7 +39,14 @@
                   "@type":  "Brand",
                   "name":  "리빙쇼"
               },
-    "url":  "https://livingshow.kr/shop/embossed-bias-curtain/"
+    "url":  "https://livingshow.kr/shop/embossed-bias-curtain/",
+    "size":  "300 × 235cm",
+    "offers":  {
+                   "@type":  "Offer",
+                   "priceCurrency":  "KRW",
+                   "price":  240000,
+                   "url":  "https://livingshow.kr/shop/embossed-bias-curtain/"
+               }
 }
 </script>
 <style>
@@ -63,6 +70,10 @@
 .price div { text-align: right; }
 .price b { display: block; font-size: 1.15rem; font-weight: 500; }
 .price small { display: block; color: var(--soft); font-size: 0.8rem; }
+.price ul { margin: 0 0 4px; padding: 0; list-style: none; }   /* one line per option when the prices differ */
+.price li { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; }
+.price li span { font-size: 0.92rem; text-align: left; word-break: keep-all; }
+.price .ask { color: var(--soft); font-size: 0.98rem; }
 .buy .opt { margin: 18px 0 0; padding: 0; border: 0; }   /* .buy: the details use .opt for their chapter bands */
 .buy .opt legend { display: block; padding: 0; margin-bottom: 8px; font-weight: 500; font-size: 0.95rem; }
 .pills { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -86,6 +97,11 @@
 .step { display: grid; grid-template-columns: 46px minmax(0, 1fr) 46px; height: 48px; border: 1px solid var(--line); border-radius: 12px; background: #fff; overflow: hidden; }
 .step button { border: 0; background: none; font-size: 1.35rem; line-height: 1; color: var(--ink); cursor: pointer; }
 .step output { display: grid; place-items: center; font-weight: 500; }
+.amt { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; margin: 14px 0 0; padding: 12px 14px; border: 1px solid var(--sage); border-radius: 12px; background: #fff; }   /* price by window width */
+.amt[hidden] { display: none; }
+.amt span { font-weight: 500; font-size: 0.95rem; }
+.amt b { font-weight: 500; font-size: 1.3rem; }
+.amt small { flex-basis: 100%; text-align: right; color: var(--soft); font-size: 0.86rem; }
 .sum { margin-top: 16px; padding: 12px 14px; border-radius: 12px; background: var(--sand); font-size: 0.92rem; line-height: 1.65; }
 .sum b { display: block; font-weight: 500; font-size: 0.82rem; color: var(--soft); }
 .cta { display: grid; gap: 8px; margin-top: 16px; }
@@ -236,7 +252,7 @@
     <h1>블랙 바이어스 커튼 · 엠보싱 화이트</h1>
     <p class="desc">하얀 원단 전체에 오돌토돌한 입체 결이 있는 엠보싱 화이트예요. 양옆과 밑단, 세 면을 블랙 바이어스로 감쌌어요. 작은 창에는 같은 원단으로 만든 구름 쉐이드를 달 수 있어요.</p>
 
-    <div class="price"><span>판매가</span><div><b>상담 후 안내</b><small>카카오톡·전화로 바로 알려 드려요</small></div></div>
+    <div class="price"><span>판매가</span><div><ul><li><span>커튼 창 너비 1m</span><b>80,000원</b></li><li><span>커튼 300 × 235cm</span><b>240,000원</b></li><li><span>구름 쉐이드</span><b class="ask">가격 상담</b></li></ul><small>커튼 레일·봉 별도</small><small>배송비는 따로 안내</small></div></div>
 
     <fieldset class="opt">
       <legend>품목</legend>
@@ -245,14 +261,15 @@
         <label><input type="radio" name="g0" value="1"><span>구름 쉐이드</span></label>
         <label><input type="radio" name="g0" value="2"><span>세트</span></label>
       </div>
-      <p class="hint" id="hint0">상단은 1.5배 민자 주름이라 레일 아래로 넓고 부드러운 물결이 져요. 커튼 사이즈는 상담 때 안내해 드려요.</p>
+      <p class="hint" id="hint0">상단은 1.5배 민자 주름이라 레일 아래로 넓고 부드러운 물결이 져요. 가로 300 × 세로 235cm 기준이에요.</p>
     </fieldset>
     <label class="addon"><input type="checkbox" name="addon" value="0"><span>쿠션도 함께 볼게요</span></label>
     <div class="row2">
-      <div><label class="lbl" for="w">창 가로</label><div class="field"><input id="w" type="number" inputmode="numeric" min="30" max="3000" placeholder="선택"><em>cm</em></div></div>
-      <div><label class="lbl" for="h">창 세로</label><div class="field"><input id="h" type="number" inputmode="numeric" min="30" max="1000" placeholder="선택"><em>cm</em></div></div>
+      <div><label class="lbl" for="w">창 너비</label><div class="field"><input id="w" type="number" inputmode="numeric" min="30" max="3000" placeholder="예: 260"><em>cm</em></div></div>
+      <div><label class="lbl" for="h">창 높이</label><div class="field"><input id="h" type="number" inputmode="numeric" min="30" max="1000" placeholder="선택"><em>cm</em></div></div>
     </div>
     <div class="qrow"><span class="lbl" id="qtyLbl">수량</span><div class="step" role="group" aria-labelledby="qtyLbl"><button type="button" id="minus" aria-label="하나 빼기">−</button><output id="qty" aria-live="polite">수량 1</output><button type="button" id="plus" aria-label="하나 더하기">+</button></div></div>
+    <p class="amt" id="amt" hidden><span>예상 금액</span><b></b><small></small></p>
     <p class="hint" id="need">치수를 적어 주시면 주문 내용에 함께 담겨요. 확인한 뒤 안내해 드려요.</p>
     <div class="sum" aria-live="polite"><b>주문 내용</b><span id="sumText"></span></div>
 
@@ -264,9 +281,11 @@
     <p class="copied" id="copied">카카오톡을 누르면 주문 내용이 복사돼요. 채팅창에 붙여 넣어 보내 주세요.</p>
 
     <ul class="spec">
+      <li><b>사이즈</b><span>커튼 가로 300 × 세로 235cm</span></li>
       <li><b>원단</b><span>화이트 엠보싱 (입체 주름 결)</span></li>
       <li><b>마감</b><span>양옆 · 밑단 블랙 바이어스</span></li>
       <li><b>주름</b><span>상단 민자 주름 · 1.5배 주름</span></li>
+      <li><b>부자재</b><span>커튼 레일·봉 별도</span></li>
       <li><b>구름 쉐이드</b><span>150 × 235cm · 엠보싱 화이트 · 밑단 블랙 바이어스 · 단품 또는 세트</span></li>
       <li><b>쿠션</b><span>줄무늬 50×35cm · 정사각 쿠션 45×45cm (커튼과 같은 엠보싱 화이트)</span></li>
     </ul>
@@ -342,6 +361,28 @@
   <p class="cap" style="font-size:13px;padding:0 0 8px"><b>뒤 정사각 쿠션</b> · 커튼과 같은 엠보싱 화이트 원단, 45×45cm</p>
   <p class="cap" style="padding-top:10px">소파에 놓아 꾸며 본 이미지예요.</p>
 </section>
+<section class="blk info">
+  <p class="en">Product Information</p>
+  <h2>Info</h2>
+  <dl>
+    <dt>상품</dt><dd>리빙쇼 블랙 바이어스 커튼<br>엠보싱 화이트 + 줄무늬 쿠션<br>+ 구름 쉐이드</dd>
+    <dt>원단</dt><dd>화이트 엠보싱 (입체 주름 결)</dd>
+    <dt>마감</dt><dd>양옆 · 밑단 블랙 바이어스</dd>
+    <dt>주름</dt><dd>상단 민자 주름 · 1.5배 주름</dd>
+    <dt>쿠션</dt><dd>줄무늬 50×35cm · 화이트 바탕 블랙 줄무늬<br>정사각 45×45cm · 커튼과 같은 엠보싱 화이트</dd>
+    <dt>구름 쉐이드</dt><dd>150×235cm · 엠보싱 화이트<br>밑단 블랙 바이어스<br>단품 또는 세트로 판매</dd>
+    <dt>뒤 쿠션 크기</dt><dd data-info="6|뒤 쿠션 크기" data-hint="">45 × 45cm · 35 × 50cm</dd>
+    <dt>구성</dt><dd>구름 쉐이드 단품 또는 세트</dd>
+    <dt>세트 구성</dt><dd data-info="8|세트 구성" data-hint="세트에 들어가는 것 (커튼 · 쿠션)">커튼 · 쿠션</dd>
+    <dt>사이즈</dt><dd data-info="9|사이즈" data-hint="">가로 300 × 세로 235cm</dd>
+    <dt>가격</dt><dd data-info="10|가격" data-hint="">커튼 창 너비 1m당 80,000원<br>커튼 300 × 235cm 240,000원<br>구름 쉐이드 · 쿠션은 상담 후 안내</dd>
+    <dt>부자재</dt><dd data-info="11|부자재" data-hint="커튼 레일·봉 포함 여부">커튼 레일·봉 별도</dd>
+    <dt>소재</dt><dd data-info="12|소재" data-hint="혼용률">폴리에스터 100%</dd>
+    <dt>제조국</dt><dd data-info="13|제조국" data-hint="">중국 (OEM)</dd>
+    <dt>세탁</dt><dd data-info="14|세탁" data-hint="">세탁망 · 찬물 울코스 · 자연건조</dd>
+    <dt>배송</dt><dd data-info="15|배송" data-hint="">전국 배송</dd>
+  </dl>
+</section>
 <section class="blk" style="background:var(--ivory)">
   <div class="before" id="notice">
     <p class="h" style="font-size:17px">주문 전에 확인해 주세요</p>
@@ -388,7 +429,7 @@
   <a class="t" href="tel:010-8289-2979">전화</a>
 </div>
 
-<script type="application/json" id="cfg">{"name":"블랙 바이어스 커튼 · 엠보싱 화이트","unit":"","qty":1,"size":"","calc":{"type":"record","label":"창 가로","label2":"창 세로"},"groups":[{"label":"품목","items":[{"v":"커튼","hint":"상단은 1.5배 민자 주름이라 레일 아래로 넓고 부드러운 물결이 져요. 커튼 사이즈는 상담 때 안내해 드려요."},{"v":"구름 쉐이드","line":"구름 쉐이드 (150 × 235cm)","size":"150 × 235cm","hint":"150 × 235cm · 밑단 뒤에 바가 들어 있어 구름 두 개로 단정하게 떨어져요."},{"v":"세트","line":"세트 문의 (커튼 · 구름 쉐이드)","hint":"구름 쉐이드만 따로, 또는 세트로 주문할 수 있어요. 세트 구성은 상담 때 안내해 드려요."}]}],"addons":[{"v":"쿠션도 함께 볼게요","line":"쿠션 함께 문의"}]}</script>
+<script type="application/json" id="cfg">{"name":"블랙 바이어스 커튼 · 엠보싱 화이트","unit":"","qty":1,"size":"300 × 235cm","calc":{"type":"record","label":"창 너비","label2":"창 높이"},"groups":[{"label":"품목","items":[{"v":"커튼","hint":"상단은 1.5배 민자 주름이라 레일 아래로 넓고 부드러운 물결이 져요. 가로 300 × 세로 235cm 기준이에요."},{"v":"구름 쉐이드","noMeter":true,"line":"구름 쉐이드 (150 × 235cm)","size":"150 × 235cm","hint":"150 × 235cm · 밑단 뒤에 바가 들어 있어 구름 두 개로 단정하게 떨어져요."},{"v":"세트","noMeter":true,"line":"세트 문의","hint":"구름 쉐이드만 따로, 또는 세트로 주문할 수 있어요. 세트 금액은 상담 때 안내해 드려요."}]}],"addons":[{"v":"쿠션도 함께 볼게요","line":"쿠션 함께 문의"}],"perM":80000,"apart":"커튼 레일·봉"}</script>
 <script>
 (function () {
   var C = JSON.parse(document.getElementById('cfg').textContent);
@@ -417,6 +458,11 @@
     });
   }
   function count(n) { return unit ? n + unit : '수량 ' + n; }
+  /* curtains: price of 1 m × window width; a window taller than the product, or an option marked noMeter, is quoted in the chat instead.
+     panels: the rail comes with them, one panel width each (2 panels = 120cm, 3 panels = 180cm) */
+  var perM = C.perM || 0, rail = calc.rail || 0, apart = C.apart || '', amtEl = document.getElementById('amt'), maxH = parseInt((C.size || '').split('×')[1], 10) || 0;
+  function box(b, s) { amtEl.hidden = !b; amtEl.querySelector('b').textContent = b; amtEl.querySelector('small').textContent = s; }
+  function won(n) { return Math.round(n).toLocaleString('ko-KR') + '원'; }
   function render() {
     var p = picked(), parts = [], size = C.size || '';
     p.forEach(function (it, i) {
@@ -436,11 +482,31 @@
       if (ok) parts.push('창 너비 ' + cm + 'cm');
       parts.push(big && !manual ? '사이즈 상담 요청' : qty + unit + ' (' + size + ')');
     } else {
+      var fit = rail ? Math.floor(cm / rail) : 0;
+      if (rail && ok && !manual && !p.some(function (it) { return it.qty; })) qty = Math.min(MAXQ, Math.max(1, fit));
       qtyEl.textContent = count(qty);
       var hh = h ? parseInt(h.value, 10) : NaN;
       if (ok) parts.push(calc.label + ' ' + cm + 'cm');
       if (hh >= 30) parts.push(calc.label2 + ' ' + hh + 'cm');
-      parts.push(count(qty) + (size ? ' (' + size + ')' : ''));
+      parts.push(count(qty) + (size && !(perM && ok) ? ' (' + size + ')' : ''));
+      if (perM) {
+        var off = p.filter(function (it) { return it.noMeter; })[0], tall = maxH && hh > maxH, show = ok && !off && !tall;
+        var how = '1m당 ' + won(perM) + ' × ' + cm / 100 + 'm' + (qty > 1 ? ' × ' + qty : ''), sum = won(perM * cm / 100 * qty);
+        box(show ? sum : '', how);
+        if (show) parts.push('예상 금액 ' + sum + ' (' + how + ')');
+        if (apart && !off) parts.push(apart + ' 별도');
+        needEl.textContent = off ? '‘' + off.v + '’ 금액은 상담에서 알려 드려요.'
+          : tall ? calc.label2 + '가 ' + maxH + 'cm를 넘으면 상담에서 금액을 알려 드려요.'
+          : ok ? (apart ? apart + '은 별도예요. ' : '') + '배송비는 따로 안내해 드려요.'
+          : calc.label + '를 cm로 넣으면 금액이 바로 나와요. 1m당 ' + won(perM) + (apart ? '이고, ' + apart + '은 별도예요.' : '이에요.');
+      }
+      if (rail) {
+        box(qty * rail + 'cm 포함', qty + unit + ' × ' + rail + 'cm');
+        parts.push('패널 레일 ' + qty * rail + 'cm 포함');
+        needEl.textContent = (!ok ? '' : fit < 1 ? '걸 자리가 ' + rail + 'cm보다 좁으면 상담에서 맞춤 사이즈를 안내해 드려요. '
+          : cm % rail ? '걸 자리 ' + cm + 'cm에는 ' + fit + unit + '(' + fit * rail + 'cm)까지 들어가고, ' + (fit + 1) + unit + '은 ' + (fit + 1) * rail + 'cm예요. '
+          : '걸 자리 ' + cm + 'cm에 ' + fit + unit + '이 딱 맞아요. ') + (calc.note || '');
+      }
     }
     form.querySelectorAll('input[name=addon]:checked').forEach(function (a) { parts.push(C.addons[+a.value].line || C.addons[+a.value].v); });
     var line = parts.join(' · ');

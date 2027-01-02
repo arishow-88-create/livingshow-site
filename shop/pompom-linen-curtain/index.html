@@ -40,7 +40,13 @@
                   "name":  "리빙쇼"
               },
     "url":  "https://livingshow.kr/shop/pompom-linen-curtain/",
-    "size":  "300 × 235cm"
+    "size":  "300 × 235cm",
+    "offers":  {
+                   "@type":  "Offer",
+                   "priceCurrency":  "KRW",
+                   "price":  240000,
+                   "url":  "https://livingshow.kr/shop/pompom-linen-curtain/"
+               }
 }
 </script>
 <style>
@@ -64,6 +70,10 @@
 .price div { text-align: right; }
 .price b { display: block; font-size: 1.15rem; font-weight: 500; }
 .price small { display: block; color: var(--soft); font-size: 0.8rem; }
+.price ul { margin: 0 0 4px; padding: 0; list-style: none; }   /* one line per option when the prices differ */
+.price li { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; }
+.price li span { font-size: 0.92rem; text-align: left; word-break: keep-all; }
+.price .ask { color: var(--soft); font-size: 0.98rem; }
 .buy .opt { margin: 18px 0 0; padding: 0; border: 0; }   /* .buy: the details use .opt for their chapter bands */
 .buy .opt legend { display: block; padding: 0; margin-bottom: 8px; font-weight: 500; font-size: 0.95rem; }
 .pills { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -87,6 +97,11 @@
 .step { display: grid; grid-template-columns: 46px minmax(0, 1fr) 46px; height: 48px; border: 1px solid var(--line); border-radius: 12px; background: #fff; overflow: hidden; }
 .step button { border: 0; background: none; font-size: 1.35rem; line-height: 1; color: var(--ink); cursor: pointer; }
 .step output { display: grid; place-items: center; font-weight: 500; }
+.amt { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; margin: 14px 0 0; padding: 12px 14px; border: 1px solid var(--sage); border-radius: 12px; background: #fff; }   /* price by window width */
+.amt[hidden] { display: none; }
+.amt span { font-weight: 500; font-size: 0.95rem; }
+.amt b { font-weight: 500; font-size: 1.3rem; }
+.amt small { flex-basis: 100%; text-align: right; color: var(--soft); font-size: 0.86rem; }
 .sum { margin-top: 16px; padding: 12px 14px; border-radius: 12px; background: var(--sand); font-size: 0.92rem; line-height: 1.65; }
 .sum b { display: block; font-weight: 500; font-size: 0.82rem; color: var(--soft); }
 .cta { display: grid; gap: 8px; margin-top: 16px; }
@@ -237,13 +252,14 @@
     <h1>방울 술 테이프 커튼 · 아이보리 린넨 결</h1>
     <p class="desc">아이보리 린넨 결 원단의 앞선에 토프 테이프를 대고 그레이 니트 방울과 나무 구슬을 한 줄로 달았어요. 상단은 민자 주름이라 봉 아래로 자연스럽게 물결이 져요.</p>
 
-    <div class="price"><span>판매가</span><div><b>상담 후 안내</b><small>카카오톡·전화로 바로 알려 드려요</small></div></div>
+    <div class="price"><span>판매가</span><div><ul><li><span>창 너비 1m</span><b>80,000원</b></li><li><span>300 × 235cm</span><b>240,000원</b></li></ul><small>커튼 레일·봉 별도</small><small>배송비는 따로 안내</small></div></div>
 
     <div class="row2">
-      <div><label class="lbl" for="w">창 가로</label><div class="field"><input id="w" type="number" inputmode="numeric" min="30" max="3000" placeholder="선택"><em>cm</em></div></div>
-      <div><label class="lbl" for="h">창 세로</label><div class="field"><input id="h" type="number" inputmode="numeric" min="30" max="1000" placeholder="선택"><em>cm</em></div></div>
+      <div><label class="lbl" for="w">창 너비</label><div class="field"><input id="w" type="number" inputmode="numeric" min="30" max="3000" placeholder="예: 260"><em>cm</em></div></div>
+      <div><label class="lbl" for="h">창 높이</label><div class="field"><input id="h" type="number" inputmode="numeric" min="30" max="1000" placeholder="선택"><em>cm</em></div></div>
     </div>
     <div class="qrow"><span class="lbl" id="qtyLbl">수량</span><div class="step" role="group" aria-labelledby="qtyLbl"><button type="button" id="minus" aria-label="하나 빼기">−</button><output id="qty" aria-live="polite">수량 1</output><button type="button" id="plus" aria-label="하나 더하기">+</button></div></div>
+    <p class="amt" id="amt" hidden><span>예상 금액</span><b></b><small></small></p>
     <p class="hint" id="need">치수를 적어 주시면 주문 내용에 함께 담겨요. 확인한 뒤 안내해 드려요.</p>
     <div class="sum" aria-live="polite"><b>주문 내용</b><span id="sumText"></span></div>
 
@@ -259,6 +275,7 @@
       <li><b>원단</b><span>아이보리 린넨 결</span></li>
       <li><b>장식</b><span>토프 테이프 · 크림색 지그재그 끈 · 그레이 니트 방울 · 나무 구슬</span></li>
       <li><b>주름</b><span>상단 민자 주름 · 1.5배 주름</span></li>
+      <li><b>부자재</b><span>커튼 레일·봉 별도</span></li>
     </ul>
   </form>
 
@@ -363,7 +380,7 @@
   <a class="t" href="tel:010-8289-2979">전화</a>
 </div>
 
-<script type="application/json" id="cfg">{"name":"방울 술 테이프 커튼 · 아이보리 린넨 결","unit":"","qty":1,"size":"300 × 235cm","calc":{"type":"record","label":"창 가로","label2":"창 세로"},"groups":[],"addons":[]}</script>
+<script type="application/json" id="cfg">{"name":"방울 술 테이프 커튼 · 아이보리 린넨 결","unit":"","qty":1,"size":"300 × 235cm","calc":{"type":"record","label":"창 너비","label2":"창 높이"},"groups":[],"addons":[],"perM":80000,"apart":"커튼 레일·봉"}</script>
 <script>
 (function () {
   var C = JSON.parse(document.getElementById('cfg').textContent);
@@ -392,6 +409,11 @@
     });
   }
   function count(n) { return unit ? n + unit : '수량 ' + n; }
+  /* curtains: price of 1 m × window width; a window taller than the product, or an option marked noMeter, is quoted in the chat instead.
+     panels: the rail comes with them, one panel width each (2 panels = 120cm, 3 panels = 180cm) */
+  var perM = C.perM || 0, rail = calc.rail || 0, apart = C.apart || '', amtEl = document.getElementById('amt'), maxH = parseInt((C.size || '').split('×')[1], 10) || 0;
+  function box(b, s) { amtEl.hidden = !b; amtEl.querySelector('b').textContent = b; amtEl.querySelector('small').textContent = s; }
+  function won(n) { return Math.round(n).toLocaleString('ko-KR') + '원'; }
   function render() {
     var p = picked(), parts = [], size = C.size || '';
     p.forEach(function (it, i) {
@@ -411,11 +433,31 @@
       if (ok) parts.push('창 너비 ' + cm + 'cm');
       parts.push(big && !manual ? '사이즈 상담 요청' : qty + unit + ' (' + size + ')');
     } else {
+      var fit = rail ? Math.floor(cm / rail) : 0;
+      if (rail && ok && !manual && !p.some(function (it) { return it.qty; })) qty = Math.min(MAXQ, Math.max(1, fit));
       qtyEl.textContent = count(qty);
       var hh = h ? parseInt(h.value, 10) : NaN;
       if (ok) parts.push(calc.label + ' ' + cm + 'cm');
       if (hh >= 30) parts.push(calc.label2 + ' ' + hh + 'cm');
-      parts.push(count(qty) + (size ? ' (' + size + ')' : ''));
+      parts.push(count(qty) + (size && !(perM && ok) ? ' (' + size + ')' : ''));
+      if (perM) {
+        var off = p.filter(function (it) { return it.noMeter; })[0], tall = maxH && hh > maxH, show = ok && !off && !tall;
+        var how = '1m당 ' + won(perM) + ' × ' + cm / 100 + 'm' + (qty > 1 ? ' × ' + qty : ''), sum = won(perM * cm / 100 * qty);
+        box(show ? sum : '', how);
+        if (show) parts.push('예상 금액 ' + sum + ' (' + how + ')');
+        if (apart && !off) parts.push(apart + ' 별도');
+        needEl.textContent = off ? '‘' + off.v + '’ 금액은 상담에서 알려 드려요.'
+          : tall ? calc.label2 + '가 ' + maxH + 'cm를 넘으면 상담에서 금액을 알려 드려요.'
+          : ok ? (apart ? apart + '은 별도예요. ' : '') + '배송비는 따로 안내해 드려요.'
+          : calc.label + '를 cm로 넣으면 금액이 바로 나와요. 1m당 ' + won(perM) + (apart ? '이고, ' + apart + '은 별도예요.' : '이에요.');
+      }
+      if (rail) {
+        box(qty * rail + 'cm 포함', qty + unit + ' × ' + rail + 'cm');
+        parts.push('패널 레일 ' + qty * rail + 'cm 포함');
+        needEl.textContent = (!ok ? '' : fit < 1 ? '걸 자리가 ' + rail + 'cm보다 좁으면 상담에서 맞춤 사이즈를 안내해 드려요. '
+          : cm % rail ? '걸 자리 ' + cm + 'cm에는 ' + fit + unit + '(' + fit * rail + 'cm)까지 들어가고, ' + (fit + 1) + unit + '은 ' + (fit + 1) * rail + 'cm예요. '
+          : '걸 자리 ' + cm + 'cm에 ' + fit + unit + '이 딱 맞아요. ') + (calc.note || '');
+      }
     }
     form.querySelectorAll('input[name=addon]:checked').forEach(function (a) { parts.push(C.addons[+a.value].line || C.addons[+a.value].v); });
     var line = parts.join(' · ');

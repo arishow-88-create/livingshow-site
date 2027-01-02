@@ -1,7 +1,7 @@
 // Shop inquiry auto-reply (livingshow.kr/shop/ and /shop/roman-shade/). Operating notes: 문의_자동응답/운영기준.md
 // - Runs in the visitor's browser only. Nothing typed here is sent or stored; a person gets it when the visitor pastes it into Kakao.
 // - It answers from TOPICS and nothing else. Anything it does not recognise goes to a person instead of being guessed.
-// - The price comes from site_src/shop_products.json (build_shop.ps1 puts it into data-price on the script tag), so it is written in one place.
+// - The prices come from site_src/shop_products.json (build_shop.ps1 puts them into data-price and data-per-m on the script tag), so they are written in one place.
 (function () {
   'use strict';
 
@@ -54,7 +54,7 @@
     price: { chip: '가격', ask: true, talk: true, next: ['size', 'ship', 'order'], not: /얼마나(?!해|하|드|될|되|나와)|(배송비|택배비)(는|가)?얼마/,
       keys: ['가격', '얼마', '비용', '금액', '견적', '단가', '판매가', '할인', '세일', '비싸', '저렴'],
       a: function (c) {
-        return (c.price ? '한 장(150 × 235cm)에 ' + c.price + '이에요. 다른 상품은 상품 페이지에 적힌 가격을 봐 주시고, ‘가격 상담’으로 된 상품은 상담에서 알려 드려요.' : '가격은 원단과 장수를 확인하고 상담에서 알려 드려요.') + (c.width ? '' : ' 창 너비를 cm로 적어 주시면 몇 장이 필요한지 바로 계산해 드릴게요.');
+        return (c.price ? '한 장(150 × 235cm)에 ' + c.price + '이에요.' + (c.perM ? ' 커튼은 창 너비 1m에 ' + c.perM + '이고, 커튼 레일·봉은 별도예요.' : '') + ' 다른 상품은 상품 페이지에 적힌 가격을 봐 주시고, ‘가격 상담’으로 된 상품은 상담에서 알려 드려요.' : '가격은 원단과 장수를 확인하고 상담에서 알려 드려요.') + (c.width ? '' : (c.perM ? ' 로만쉐이드는' : '') + ' 창 너비를 cm로 적어 주시면 몇 장이 필요한지 바로 계산해 드릴게요.');
       } },
     size: { chip: '몇 장이 필요해요?', ask: true, next: ['measure', 'height', 'price'],
       keys: ['몇장', '장수', '몇개', '너비', '넓이', '가로', '사이즈', '크기', '치수', '규격', '큰창', '넓은창', '통창'],
@@ -105,7 +105,7 @@
 
     install: { chip: '설치·부속', talk: true, next: ['motor', 'jeju', 'measure'],
       keys: ['설치', '부속', '레일', '브라켓', '브래킷', '구성품', '뭐가포함', '무엇이포함', '포함돼', '포함되', '나사', '피스', '드릴', '못질', '못박', '타공', '구멍뚫', '구멍을뚫', '벽을뚫', '벽뚫', '커튼박스', '커튼봉', '벽에달', '천장', '달기', '다는법', '다는방법', '어떻게달', '혼자달', '조립'],
-      a: function () { return (FACTS.parts || '부속과 다는 방법은 다는 자리(커튼박스인지 벽인지)를 보고 안내해 드려요. 창 사진을 함께 보내 주세요.') + ' 제주에 계시면 실측부터 시공까지 리빙쇼가 해 드려요.'; } },
+      a: function () { return (FACTS.parts || '부속과 다는 방법은 다는 자리(커튼박스인지 벽인지)를 보고 안내해 드려요. 창 사진을 함께 보내 주세요.') + ' 커튼은 레일·봉이 별도이고, 패널 커튼은 패널 레일이 들어 있어요. 제주에 계시면 실측부터 시공까지 리빙쇼가 해 드려요.'; } },
     cord: { chip: '올리고 내리기', talk: function () { return !FACTS.cord; }, next: ['motor', 'install'],
       keys: ['줄로', '줄이있', '줄이없', '줄을', '줄당', '당기', '당겨', '코드', '손으로', '작동', '올리고내', '어떻게올', '어떻게내', '아이가', '아기가', '고양이', '강아지'],
       a: function () { return FACTS.cord || '올리고 내리는 방식은 상담에서 안내해 드려요. 어린아이나 반려동물이 있으면 함께 알려 주세요.'; } },
@@ -263,7 +263,7 @@
 
   /* ---- 4. 화면 ---- */
   var script = document.currentScript;
-  var ctx = { price: (script && script.getAttribute('data-price')) || '', waiting: false, width: 0, asked: [], real: [], form: null, after: false, phone: '', product: '', order: '' };
+  var ctx = { price: (script && script.getAttribute('data-price')) || '', perM: (script && script.getAttribute('data-per-m')) || '', waiting: false, width: 0, asked: [], real: [], form: null, after: false, phone: '', product: '', order: '' };
   var widthBox = document.getElementById('w'), touched = false;
 
   function setWidth(cm) { widthBox.value = cm; widthBox.dispatchEvent(new Event('input', { bubbles: true })); }
