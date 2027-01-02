@@ -31,7 +31,7 @@
   "brand": { "@type": "Brand", "name": "리빙쇼" },
   "size": "150 × 235cm",
   "url": "https://livingshow.kr/shop/roman-shade/",
-  "offers": {"@type":"Offer","priceCurrency":"KRW","price":265000,"url":"https://livingshow.kr/shop/roman-shade/"}
+  "offers": {"@type":"AggregateOffer","priceCurrency":"KRW","lowPrice":175000,"highPrice":265000,"offerCount":2,"url":"https://livingshow.kr/shop/roman-shade/"}
 }
 </script>
 <style>
@@ -229,16 +229,16 @@
     <h1>나뭇잎 번아웃 · 무지 화이트 로만쉐이드</h1>
     <p class="desc">잎 무늬가 비치는 나뭇잎 번아웃과 결이 도톰한 샤넬지 무지 화이트. 한 장 150 × 235cm 완성품이라 창 너비에 맞춰 장수만 고르면 돼요.</p>
 
-    <div class="price"><span>판매가</span><div><ul><li><span>나뭇잎 번아웃</span><b>265,000원</b></li><li><span>무지 화이트</span><b class="ask">가격 상담</b></li><li><span>쿠션 2개 1세트</span><b>40,000원</b></li></ul><small>1장 150 × 235cm</small><small>쿠션 45 × 45cm, 솜 불포함</small><small>배송비는 따로 안내</small></div></div>
+    <div class="price"><span>판매가</span><div><ul><li><span>무지 로만</span><b>175,000원</b></li><li><span>포인트 로만 (나뭇잎)</span><b>265,000원</b></li><li><span>쿠션 2개 1세트</span><b>40,000원</b></li></ul><small>1장 150 × 235cm</small><small>쿠션 45 × 45cm, 솜 불포함</small><small>배송비는 따로 안내</small></div></div>
 
     <fieldset class="opt">
-      <legend>원단</legend>
+      <legend>구성</legend>
       <div class="pills">
-        <label><input type="radio" name="fabric" value="나뭇잎 번아웃" checked><span>나뭇잎 번아웃</span></label>
-        <label><input type="radio" name="fabric" value="무지 화이트"><span>무지 화이트</span></label>
+        <label><input type="radio" name="fabric" value="무지 로만"><span>무지 로만</span></label>
+        <label><input type="radio" name="fabric" value="포인트 로만" checked><span>포인트 로만</span></label>
         <label><input type="radio" name="fabric" value="섞어 걸기"><span>섞어 걸기</span></label>
       </div>
-      <p class="hint" id="fabHint">잎 모양대로 원단을 녹여 낸 무늬라 잎 자리가 비쳐요. 거실처럼 눈에 띄는 창에 걸어요.</p>
+      <p class="hint" id="fabHint">나뭇잎 번아웃이에요. 잎 모양대로 원단을 녹여 낸 무늬라 잎 자리가 비쳐요. 거실처럼 눈에 띄는 창에 걸어요.</p>
     </fieldset>
 
     <div class="row2">
@@ -247,7 +247,7 @@
     </div>
     <p class="hint" id="need">창 너비를 넣으면 필요한 장수를 알려 드려요.</p>
 
-    <div class="sum" aria-live="polite"><b>주문 내용</b><span id="sumText">나뭇잎 번아웃 · 1장 (150 × 235cm)</span></div>
+    <div class="sum" aria-live="polite"><b>주문 내용</b><span id="sumText">포인트 로만 (나뭇잎 번아웃) · 1장 (150 × 235cm)</span></div>
 
     <div class="cta" id="cta">
       <a class="kakao" href="http://pf.kakao.com/_xnjxnWX/chat" target="_blank" rel="noopener" data-order><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7l-1 3.6c-.1.4.3.7.6.5l4.2-2.8c.5.1 1 .1 1.5.1 5.5 0 10-3.6 10-8.1S17.5 3 12 3z"/></svg>카카오톡으로 주문하기</a>
@@ -421,7 +421,7 @@
     <dt>원단</dt><dd>나뭇잎 번아웃 · 무지 화이트(샤넬지)</dd>
     <dt>비침</dt><dd>얇게 비치는 원단 (암막 아님)</dd>
     <dt>제작</dt><dd>완성품 (맞춤 제작 아님)</dd>
-    <dt>가격</dt><dd data-info="5|가격" data-hint="">나뭇잎 번아웃 1장 265,000원<br>무지 화이트는 상담 후 안내<br>쿠션 2개 1세트 40,000원<br>(쿠션 45×45cm · 솜 불포함)</dd>
+    <dt>가격</dt><dd data-info="5|가격" data-hint="">무지 로만 1장 175,000원<br>포인트 로만(나뭇잎) 1장 265,000원<br>쿠션 2개 1세트 40,000원<br>(쿠션 45×45cm · 솜 불포함)</dd>
     <dt>소재</dt><dd data-info="6|소재" data-hint="">폴리에스터 100%</dd>
     <dt>제조국</dt><dd data-info="7|제조국" data-hint="">중국 (OEM)</dd>
     <dt>구성</dt><dd data-info="8|구성" data-hint="레일·부속 포함 여부">레일 · 부속 포함</dd>
@@ -493,10 +493,11 @@
   var form = document.getElementById('order'), w = document.getElementById('w'), qtyEl = document.getElementById('qty');
   var qty = 1, manual = false, summary = '';
   var hints = {
-    '나뭇잎 번아웃': '잎 모양대로 원단을 녹여 낸 무늬라 잎 자리가 비쳐요. 거실처럼 눈에 띄는 창에 걸어요.',
-    '무지 화이트': '결이 도톰한 샤넬지 흰 원단이에요. 침실이나 작은 창, 번아웃 양옆에 걸어요.',
+    '무지 로만': '무지 화이트예요. 결이 도톰한 샤넬지 흰 원단이고, 침실이나 작은 창, 포인트 로만 양옆에 걸어요.',
+    '포인트 로만': '나뭇잎 번아웃이에요. 잎 모양대로 원단을 녹여 낸 무늬라 잎 자리가 비쳐요. 거실처럼 눈에 띄는 창에 걸어요.',
     '섞어 걸기': '가운데는 나뭇잎 번아웃, 양옆은 무지 화이트. 넓은 거실 창에는 세 장을 겹쳐 걸어요.'
   };
+  var names = { '무지 로만': '무지 로만 (화이트)', '포인트 로만': '포인트 로만 (나뭇잎 번아웃)', '섞어 걸기': '섞어 걸기 (가운데 나뭇잎, 양옆 무지)' };   /* what the order text says */
   function need(cm) { return Math.max(1, Math.ceil((cm - 10) / 140)); }
   /* up to 3 sheets (430cm); 4+ sheets = size consultation or made to measure (2026-11-30) */
   var MAXQ = 3, capped = false;
@@ -513,7 +514,7 @@
       : ok ? '창 너비 ' + cm + 'cm에는 ' + need(cm) + '장이면 돼요. 옆 장과 10cm씩 겹쳐 거는 기준이에요.'
       : '창 너비를 넣으면 필요한 장수를 알려 드려요.';
     var amount = big && !manual ? '사이즈 상담 요청 (4장 이상 · 맞춤 제작 문의)' : qty + '장 (150 × 235cm)';
-    var line = f + (f === '섞어 걸기' ? ' (가운데 나뭇잎, 양옆 무지)' : '') + ' · ' + (ok ? '창 너비 ' + cm + 'cm · ' : '') + amount;
+    var line = names[f] + ' · ' + (ok ? '창 너비 ' + cm + 'cm · ' : '') + amount;
     document.getElementById('sumText').textContent = line;
     summary = '[리빙쇼 Shop 주문]\n나뭇잎 번아웃 · 무지 화이트 로만쉐이드\n' + line + '\n' + location.href.split('#')[0];
   }
@@ -547,6 +548,6 @@
   window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
 })();
 </script>
-<script src="/assets/cs.js" data-price="나뭇잎 번아웃 265,000원" data-per-m="80,000원" defer></script>
+<script src="/assets/cs.js" data-price="무지 로만 175,000원, 포인트 로만 (나뭇잎) 265,000원" data-per-m="80,000원" defer></script>
 </body>
 </html>
