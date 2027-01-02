@@ -38,6 +38,12 @@
 .product .row i { font-style: normal; color: var(--sage-ink); font-weight: 500; white-space: nowrap; }
 .product .row i span { display: inline; margin: 0; color: inherit; font-size: inherit; }
 @media (max-width: 389px) { .product .row i span { display: none; } }   /* keep the price on one line on narrow phones */
+.product .won { margin: auto 0 0; padding: 9px 0 0; border-top: 1px solid var(--line); list-style: none; }   /* two prices: one line each */
+.product .won li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; column-gap: 4px; font-size: 0.84rem; line-height: 1.75; }
+.product .won span { margin: 0; font-size: 0.78rem; line-height: inherit; white-space: nowrap; }
+.product .won em { margin-left: auto; font-style: normal; font-weight: 500; white-space: nowrap; }
+.product .won + .row { margin-top: 5px; padding-top: 0; border-top: 0; }
+.product .won + .row em { color: var(--soft); font-weight: 400; font-size: 0.76rem; }
 .soon { margin-top: 18px; text-align: center; color: var(--soft); font-size: 0.9rem; }
 .product figcaption { padding: 18px 8px 6px; font-size: 0.68rem; }
 .cover .ai { position: absolute; left: 12px; bottom: 10px; margin: 0; font-size: 0.78rem; color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,.55); }
@@ -71,7 +77,7 @@
           <span class="tag">ROMAN SHADE</span>
           <b>나뭇잎 번아웃 · 무지 화이트 로만쉐이드</b>
           <span>한 장 150 × 235cm 완성품 · 원단 2가지</span>
-          <div class="row"><em>1장 265,000원</em><i><span>자세히 </span>→</i></div>
+          <ul class="won"><li><span>나뭇잎 로만</span><em>265,000원</em></li><li><span>무지 로만</span><em>가격 상담</em></li></ul><div class="row"><em>한 장 기준</em><i><span>자세히 </span>→</i></div>
         </div>
       </a>
       <a class="product" href="/shop/white-roman/">
@@ -80,7 +86,7 @@
           <span class="tag">ROMAN SHADE</span>
           <b>차콜 그레이 테이프 · 무지 화이트 로만쉐이드</b>
           <span>한 장 150 × 235cm 완성품 · 가운데 테이프</span>
-          <div class="row"><em>1장 250,000원</em><i><span>자세히 </span>→</i></div>
+          <ul class="won"><li><span>무지 로만</span><em>175,000원</em></li><li><span>테이프 로만</span><em>250,000원</em></li></ul><div class="row"><em>한 장 기준</em><i><span>자세히 </span>→</i></div>
         </div>
       </a>
       <a class="product" href="/shop/linen-tape-roman/">
@@ -89,7 +95,7 @@
           <span class="tag">ROMAN SHADE</span>
           <b>나무 실루엣 린넨 스타일 · 테이프 로만쉐이드</b>
           <span>한 폭 150 × 235cm 완성품 · 폭마다 원단 선택</span>
-          <div class="row"><em>1폭 250,000원</em><i><span>자세히 </span>→</i></div>
+          <ul class="won"><li><span>무지 로만</span><em>180,000원</em></li><li><span>테이프 로만</span><em>250,000원</em></li></ul><div class="row"><em>한 폭 기준</em><i><span>자세히 </span>→</i></div>
         </div>
       </a>
       <a class="product" href="/shop/willow-roman/">
