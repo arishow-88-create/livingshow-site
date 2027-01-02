@@ -40,7 +40,15 @@
                   "name":  "리빙쇼"
               },
     "url":  "https://livingshow.kr/shop/willow-roman/",
-    "size":  "150 × 235cm"
+    "size":  "150 × 235cm",
+    "offers":  {
+                   "@type":  "AggregateOffer",
+                   "priceCurrency":  "KRW",
+                   "lowPrice":  180000,
+                   "highPrice":  230000,
+                   "offerCount":  2,
+                   "url":  "https://livingshow.kr/shop/willow-roman/"
+               }
 }
 </script>
 <style>
@@ -64,6 +72,10 @@
 .price div { text-align: right; }
 .price b { display: block; font-size: 1.15rem; font-weight: 500; }
 .price small { display: block; color: var(--soft); font-size: 0.8rem; }
+.price ul { margin: 0 0 4px; padding: 0; list-style: none; }   /* one line per option when the prices differ */
+.price li { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; }
+.price li span { font-size: 0.92rem; text-align: left; word-break: keep-all; }
+.price .ask { color: var(--soft); font-size: 0.98rem; }
 .buy .opt { margin: 18px 0 0; padding: 0; border: 0; }   /* .buy: the details use .opt for their chapter bands */
 .buy .opt legend { display: block; padding: 0; margin-bottom: 8px; font-weight: 500; font-size: 0.95rem; }
 .pills { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -87,6 +99,11 @@
 .step { display: grid; grid-template-columns: 46px minmax(0, 1fr) 46px; height: 48px; border: 1px solid var(--line); border-radius: 12px; background: #fff; overflow: hidden; }
 .step button { border: 0; background: none; font-size: 1.35rem; line-height: 1; color: var(--ink); cursor: pointer; }
 .step output { display: grid; place-items: center; font-weight: 500; }
+.amt { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; margin: 14px 0 0; padding: 12px 14px; border: 1px solid var(--sage); border-radius: 12px; background: #fff; }   /* price by window width */
+.amt[hidden] { display: none; }
+.amt span { font-weight: 500; font-size: 0.95rem; }
+.amt b { font-weight: 500; font-size: 1.3rem; }
+.amt small { flex-basis: 100%; text-align: right; color: var(--soft); font-size: 0.86rem; }
 .sum { margin-top: 16px; padding: 12px 14px; border-radius: 12px; background: var(--sand); font-size: 0.92rem; line-height: 1.65; }
 .sum b { display: block; font-weight: 500; font-size: 0.82rem; color: var(--soft); }
 .cta { display: grid; gap: 8px; margin-top: 16px; }
@@ -238,16 +255,16 @@
     <h1>수채 버들잎 · 린넨 스타일 로만쉐이드</h1>
     <p class="desc">아이보리 바탕에 세이지와 슬레이트 블루 버들잎이 번지는 린넨 스타일 프린트예요. 가운데는 버들잎 로만, 양옆은 무지 아이보리 린넨 스타일 로만으로 걸어요. 한 폭 150 × 235cm 완성품으로 전국 어디든 보내 드려요.</p>
 
-    <div class="price"><span>판매가</span><div><b>상담 후 안내</b><small>카카오톡·전화로 바로 알려 드려요</small></div></div>
+    <div class="price"><span>판매가</span><div><ul><li><span>무지 로만</span><b>180,000원</b></li><li><span>포인트 로만 (버들잎)</span><b>230,000원</b></li></ul><small>1폭 150 × 235cm</small><small>배송비는 따로 안내</small></div></div>
 
     <fieldset class="opt">
-      <legend>원단</legend>
+      <legend>구성</legend>
       <div class="pills">
-        <label><input type="radio" name="g0" value="0" checked><span>버들잎 로만</span></label>
-        <label><input type="radio" name="g0" value="1"><span>무지 린넨 스타일 로만</span></label>
+        <label><input type="radio" name="g0" value="0"><span>무지 로만</span></label>
+        <label><input type="radio" name="g0" value="1" checked><span>포인트 로만</span></label>
         <label><input type="radio" name="g0" value="2"><span>섞어 걸기</span></label>
       </div>
-      <p class="hint" id="hint0">아이보리 바탕에 세이지와 슬레이트 블루 버들잎이 번지는 린넨 스타일 프린트예요.</p>
+      <p class="hint" id="hint0">수채 버들잎이에요. 아이보리 바탕에 세이지와 슬레이트 블루 잎이 번지는 린넨 스타일 프린트예요.</p>
     </fieldset>
     <div class="row2">
       <div><label class="lbl" for="w">창 너비</label><div class="field"><input id="w" type="number" inputmode="numeric" min="30" max="3000" placeholder="예: 260"><em>cm</em></div></div>
@@ -397,11 +414,12 @@
     <dt>판매</dt><dd>필요한 폭 수만큼 골라 주문</dd>
     <dt>설치</dt><dd>커튼박스 하나 · 레일 두 줄<br>(가운데 앞 레일, 양옆과 10cm쯤 겹침)</dd>
     <dt>배송</dt><dd>전국 배송 완성품</dd>
-    <dt>소재</dt><dd data-info="7|소재" data-hint="혼용률">폴리에스터 100%</dd>
-    <dt>제조국</dt><dd data-info="8|제조국" data-hint="">중국 (OEM)</dd>
-    <dt>작동</dt><dd data-info="9|작동" data-hint="">수동</dd>
-    <dt>비침</dt><dd data-info="10|비침" data-hint="">중간 빛 차단</dd>
-    <dt>세탁</dt><dd data-info="11|세탁" data-hint="">세탁망 · 찬물 울코스 · 자연건조</dd>
+    <dt>가격</dt><dd data-info="7|가격" data-hint="">무지 로만 1폭 180,000원<br>포인트 로만(버들잎) 1폭 230,000원</dd>
+    <dt>소재</dt><dd data-info="8|소재" data-hint="혼용률">폴리에스터 100%</dd>
+    <dt>제조국</dt><dd data-info="9|제조국" data-hint="">중국 (OEM)</dd>
+    <dt>작동</dt><dd data-info="10|작동" data-hint="">수동</dd>
+    <dt>비침</dt><dd data-info="11|비침" data-hint="">중간 빛 차단</dd>
+    <dt>세탁</dt><dd data-info="12|세탁" data-hint="">세탁망 · 찬물 울코스 · 자연건조</dd>
   </dl>
 </section>
 <section class="blk" style="background:var(--ivory)">
@@ -449,7 +467,7 @@
   <a class="t" href="tel:010-8289-2979">전화</a>
 </div>
 
-<script type="application/json" id="cfg">{"name":"수채 버들잎 · 린넨 스타일 로만쉐이드","unit":"폭","qty":1,"size":"150 × 235cm","calc":{"type":"width","sheet":150,"overlap":10,"max":3,"wide":"430cm보다 넓은 창은 상담으로 폭 수를 안내해 드려요."},"groups":[{"label":"원단","items":[{"v":"버들잎 로만","hint":"아이보리 바탕에 세이지와 슬레이트 블루 버들잎이 번지는 린넨 스타일 프린트예요."},{"v":"무지 린넨 스타일 로만","hint":"무지 아이보리 린넨 스타일 로만이에요. 버들잎 로만 양옆, 뒤 레일에 걸어요."},{"v":"섞어 걸기","line":"섞어 걸기 (가운데 버들잎, 양옆 무지 린넨 스타일)","hint":"커튼박스 하나에 레일 두 줄. 뒤에는 무지 린넨 스타일, 앞에는 버들잎 한 폭을 걸어 양옆을 10cm쯤 겹쳐 덮어요."}]}],"addons":[]}</script>
+<script type="application/json" id="cfg">{"name":"수채 버들잎 · 린넨 스타일 로만쉐이드","unit":"폭","qty":1,"size":"150 × 235cm","calc":{"type":"width","sheet":150,"overlap":10,"max":3,"wide":"430cm보다 넓은 창은 상담으로 폭 수를 안내해 드려요."},"groups":[{"label":"구성","items":[{"v":"무지 로만","line":"무지 로만 (아이보리 린넨 스타일)","hint":"무지 아이보리 린넨 스타일 로만이에요. 포인트 로만 양옆, 뒤 레일에 걸어요."},{"v":"포인트 로만","on":true,"line":"포인트 로만 (수채 버들잎)","hint":"수채 버들잎이에요. 아이보리 바탕에 세이지와 슬레이트 블루 잎이 번지는 린넨 스타일 프린트예요."},{"v":"섞어 걸기","line":"섞어 걸기 (가운데 포인트, 양옆 무지)","hint":"커튼박스 하나에 레일 두 줄. 뒤에는 무지 로만, 앞에는 포인트 로만 한 폭을 걸어 양옆을 10cm쯤 겹쳐 덮어요."}]}],"addons":[]}</script>
 <script>
 (function () {
   var C = JSON.parse(document.getElementById('cfg').textContent);
@@ -478,6 +496,11 @@
     });
   }
   function count(n) { return unit ? n + unit : '수량 ' + n; }
+  /* curtains: price of 1 m × window width; a window taller than the product, or an option marked noMeter, is quoted in the chat instead.
+     panels: the rail comes with them, one panel width each (2 panels = 120cm, 3 panels = 180cm) */
+  var perM = C.perM || 0, rail = calc.rail || 0, apart = C.apart || '', amtEl = document.getElementById('amt'), maxH = parseInt((C.size || '').split('×')[1], 10) || 0;
+  function box(b, s) { amtEl.hidden = !b; amtEl.querySelector('b').textContent = b; amtEl.querySelector('small').textContent = s; }
+  function won(n) { return Math.round(n).toLocaleString('ko-KR') + '원'; }
   function render() {
     var p = picked(), parts = [], size = C.size || '';
     p.forEach(function (it, i) {
@@ -497,11 +520,31 @@
       if (ok) parts.push('창 너비 ' + cm + 'cm');
       parts.push(big && !manual ? '사이즈 상담 요청' : qty + unit + ' (' + size + ')');
     } else {
+      var fit = rail ? Math.floor(cm / rail) : 0;
+      if (rail && ok && !manual && !p.some(function (it) { return it.qty; })) qty = Math.min(MAXQ, Math.max(1, fit));
       qtyEl.textContent = count(qty);
       var hh = h ? parseInt(h.value, 10) : NaN;
       if (ok) parts.push(calc.label + ' ' + cm + 'cm');
       if (hh >= 30) parts.push(calc.label2 + ' ' + hh + 'cm');
-      parts.push(count(qty) + (size ? ' (' + size + ')' : ''));
+      parts.push(count(qty) + (size && !(perM && ok) ? ' (' + size + ')' : ''));
+      if (perM) {
+        var off = p.filter(function (it) { return it.noMeter; })[0], tall = maxH && hh > maxH, show = ok && !off && !tall;
+        var how = '1m당 ' + won(perM) + ' × ' + cm / 100 + 'm' + (qty > 1 ? ' × ' + qty : ''), sum = won(perM * cm / 100 * qty);
+        box(show ? sum : '', how);
+        if (show) parts.push('예상 금액 ' + sum + ' (' + how + ')');
+        if (apart && !off) parts.push(apart + ' 별도');
+        needEl.textContent = off ? '‘' + off.v + '’ 금액은 상담에서 알려 드려요.'
+          : tall ? calc.label2 + '가 ' + maxH + 'cm를 넘으면 상담에서 금액을 알려 드려요.'
+          : ok ? (apart ? apart + '은 별도예요. ' : '') + '배송비는 따로 안내해 드려요.'
+          : calc.label + '를 cm로 넣으면 금액이 바로 나와요. 1m당 ' + won(perM) + (apart ? '이고, ' + apart + '은 별도예요.' : '이에요.');
+      }
+      if (rail) {
+        box(qty * rail + 'cm 포함', qty + unit + ' × ' + rail + 'cm');
+        parts.push('패널 레일 ' + qty * rail + 'cm 포함');
+        needEl.textContent = (!ok ? '' : fit < 1 ? '걸 자리가 ' + rail + 'cm보다 좁으면 상담에서 맞춤 사이즈를 안내해 드려요. '
+          : cm % rail ? '걸 자리 ' + cm + 'cm에는 ' + fit + unit + '(' + fit * rail + 'cm)까지 들어가고, ' + (fit + 1) + unit + '은 ' + (fit + 1) * rail + 'cm예요. '
+          : '걸 자리 ' + cm + 'cm에 ' + fit + unit + '이 딱 맞아요. ') + (calc.note || '');
+      }
     }
     form.querySelectorAll('input[name=addon]:checked').forEach(function (a) { parts.push(C.addons[+a.value].line || C.addons[+a.value].v); });
     var line = parts.join(' · ');
